@@ -1,0 +1,53 @@
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Box, ShoppingBag } from "lucide-react";
+
+export function Navbar() {
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            <div className="relative flex items-center justify-center w-10 h-10 bg-blue-600 rounded-lg shadow-lg shadow-blue-600/20">
+              <Box className="w-6 h-6 text-white absolute" />
+              <ShoppingBag className="w-3 h-3 text-yellow-300 absolute -bottom-1 -right-1" />
+            </div>
+            <span className="font-display font-bold text-xl tracking-tight text-slate-900">
+              Sync<span className="text-blue-600">Master</span>
+            </span>
+          </div>
+
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center gap-8">
+            <button 
+              onClick={() => scrollToSection("features")} 
+              className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
+            >
+              Features
+            </button>
+            <button 
+              onClick={() => scrollToSection("pricing")} 
+              className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
+            >
+              Pricing
+            </button>
+            <Button 
+              onClick={() => scrollToSection("contact")}
+              className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20 transition-all hover:scale-105"
+            >
+              Get Started
+            </Button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}

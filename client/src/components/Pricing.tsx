@@ -1,55 +1,58 @@
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-
-const tiers = [
-  {
-    name: "Starter",
-    price: "$29",
-    description: "Perfect for small sellers just getting started.",
-    features: [
-      "Up to 500 SKUs",
-      "Hourly Sync",
-      "Basic Analytics",
-      "Email Support",
-      "1 Store Connection"
-    ],
-    highlighted: false
-  },
-  {
-    name: "Professional",
-    price: "$79",
-    description: "For growing businesses with high volume.",
-    features: [
-      "Up to 5,000 SKUs",
-      "Real-time Sync (5 min)",
-      "Advanced Analytics",
-      "Priority Support",
-      "Up to 3 Store Connections",
-      "Bulk Editing Tools"
-    ],
-    highlighted: true
-  },
-  {
-    name: "Enterprise",
-    price: "Custom",
-    description: "Custom solutions for large retailers.",
-    features: [
-      "Unlimited SKUs",
-      "Instant Sync",
-      "Custom API Access",
-      "Dedicated Account Manager",
-      "Unlimited Connections",
-      "SLA Guarantee"
-    ],
-    highlighted: false
-  }
-];
+import { useTranslation } from "react-i18next";
 
 export function Pricing() {
+  const { t } = useTranslation();
+  
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
+
+  const tiers = [
+    {
+      name: t('pricing.starter'),
+      price: "$29",
+      description: "Perfect for small sellers just getting started.",
+      features: [
+        "Up to 500 SKUs",
+        "Hourly Sync",
+        "Basic Analytics",
+        "Email Support",
+        "1 Store Connection"
+      ],
+      highlighted: false
+    },
+    {
+      name: t('pricing.pro'),
+      price: "$79",
+      description: "For growing businesses with high volume.",
+      features: [
+        "Up to 5,000 SKUs",
+        "Real-time Sync (5 min)",
+        "Advanced Analytics",
+        "Priority Support",
+        "Up to 3 Store Connections",
+        "Bulk Editing Tools"
+      ],
+      highlighted: true
+    },
+    {
+      name: t('pricing.enterprise'),
+      price: "Custom",
+      description: "Custom solutions for large retailers.",
+      features: [
+        "Unlimited SKUs",
+        "Instant Sync",
+        "Custom API Access",
+        "Dedicated Account Manager",
+        "Unlimited Connections",
+        "SLA Guarantee"
+      ],
+      highlighted: false
+    }
+  ];
 
   return (
     <section id="pricing" className="py-24 bg-white relative overflow-hidden">
@@ -58,7 +61,7 @@ export function Pricing() {
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-blue-600 font-semibold tracking-wide uppercase text-sm mb-3">Simple Pricing</h2>
+          <h2 className="text-blue-600 font-semibold tracking-wide uppercase text-sm mb-3">{t('pricing.title')}</h2>
           <h3 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6">
             Choose the plan that fits your scale
           </h3>

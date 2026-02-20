@@ -1,14 +1,32 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Box, ShoppingBag } from "lucide-react";
+import { Box, ShoppingBag, Globe, Check } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const languages = [
+  { code: "en", name: "English", flag: "🇺🇸" },
+  { code: "tr", name: "Türkçe", flag: "🇹🇷" },
+  { code: "ru", name: "Русский", flag: "🇷🇺" },
+  { code: "es", name: "Español", flag: "🇪🇸" },
+];
 
 export function Navbar() {
+  const { t, i18n } = useTranslation();
+  
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  const currentLanguage = languages.find(l => l.code === i18n.language) || languages[0];
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100">
@@ -31,19 +49,45 @@ export function Navbar() {
               onClick={() => scrollToSection("features")} 
               className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
             >
-              Features
+              {t('nav.features')}
             </button>
             <button 
               onClick={() => scrollToSection("pricing")} 
               className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
             >
-              Pricing
+              {t('nav.pricing')}
             </button>
+            
+            {/* Language Selector */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="flex items-center gap-2 px-2">
+                  <span className="text-lg leading-none">{currentLanguage.flag}</span>
+                  <span className="text-sm font-medium uppercase">{currentLanguage.code}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {languages.map((lang) => (
+                  <DropdownMenuItem 
+                    key={lang.code}
+                    onClick={() => i18n.changeLanguage(lang.code)}
+                    className="flex items-center justify-between gap-8 cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span>{lang.flag}</span>
+                      <span>{lang.name}</span>
+                    </div>
+                    {i18n.language === lang.code && <Check className="w-4 h-4 text-blue-600" />}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <Button 
               onClick={() => scrollToSection("contact")}
               className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20 transition-all hover:scale-105"
             >
-              Get Started
+              {t('hero.cta')}
             </Button>
           </div>
         </div>

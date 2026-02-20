@@ -7,46 +7,49 @@ import {
   Layers 
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-const features = [
-  {
-    icon: RefreshCcw,
-    title: "Real-time Sync",
-    description: "Changes in your IKEA catalog reflect instantly on Ozon. Stock levels, prices, and descriptions update automatically."
-  },
-  {
-    icon: BarChart3,
-    title: "Smart Analytics",
-    description: "Track performance across both platforms in one dashboard. See what sells best and optimize your listings."
-  },
-  {
-    icon: ShieldCheck,
-    title: "Inventory Protection",
-    description: "Never oversell again. Our system automatically reserves stock and pauses listings when inventory runs low."
-  },
-  {
-    icon: Globe2,
-    title: "Multi-Region Support",
-    description: "Manage different Ozon warehouses and IKEA store locations from a single unified interface."
-  },
-  {
-    icon: Zap,
-    title: "Bulk Operations",
-    description: "Update thousands of SKUs in seconds. Bulk pricing rules, category mapping, and mass editing tools."
-  },
-  {
-    icon: Layers,
-    title: "Category Mapping",
-    description: "AI-powered suggestions to map IKEA categories to Ozon's complex category tree automatically."
-  }
-];
+import { useTranslation } from "react-i18next";
 
 export function Features() {
+  const { t } = useTranslation();
+
+  const features = [
+    {
+      icon: RefreshCcw,
+      title: t('features.autoSync'),
+      description: t('features.autoSyncDesc')
+    },
+    {
+      icon: BarChart3,
+      title: "Smart Analytics",
+      description: "Track performance across both platforms in one dashboard. See what sells best and optimize your listings."
+    },
+    {
+      icon: ShieldCheck,
+      title: t('features.inventory'),
+      description: t('features.inventoryDesc')
+    },
+    {
+      icon: Globe2,
+      title: "Multi-Region Support",
+      description: "Manage different Ozon warehouses and IKEA store locations from a single unified interface."
+    },
+    {
+      icon: Zap,
+      title: t('features.pricing'),
+      description: t('features.pricingDesc')
+    },
+    {
+      icon: Layers,
+      title: "Category Mapping",
+      description: "AI-powered suggestions to map IKEA categories to Ozon's complex category tree automatically."
+    }
+  ];
+
   return (
     <section id="features" className="py-24 bg-slate-50/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-blue-600 font-semibold tracking-wide uppercase text-sm mb-3">Powerful Features</h2>
+          <h2 className="text-blue-600 font-semibold tracking-wide uppercase text-sm mb-3">{t('features.title')}</h2>
           <h3 className="text-3xl md:text-4xl font-display font-bold text-slate-900 mb-6">
             Everything you need to dominate the marketplace
           </h3>

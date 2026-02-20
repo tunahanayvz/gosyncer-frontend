@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export function Hero() {
+  const { t } = useTranslation();
+  
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -30,12 +33,10 @@ export function Hero() {
               Now supporting Ozon Real-time API v3
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 leading-[1.1] mb-8">
-              Connect your <span className="text-blue-600">IKEA Catalog</span> to <span className="text-blue-500">Ozon</span> Instantly
-            </h1>
+            <h1 className="text-5xl md:text-7xl font-display font-bold text-slate-900 leading-[1.1] mb-8" dangerouslySetInnerHTML={{ __html: t('hero.title').replace('IKEA Catalog', '<span class="text-blue-600">IKEA Catalog</span>').replace('Ozon', '<span class="text-blue-500">Ozon</span>') }} />
             
             <p className="text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-              Seamlessly sync products, inventory, and pricing. Stop manual updates and start selling more with automated cross-platform management.
+              {t('hero.subtitle')}
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -44,14 +45,14 @@ export function Hero() {
                 onClick={scrollToContact}
                 className="w-full sm:w-auto h-14 px-8 text-lg bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xl shadow-blue-600/20 transition-all hover:-translate-y-1"
               >
-                Start Free Trial <ArrowRight className="ml-2 w-5 h-5" />
+                {t('hero.cta')} <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
               <Button 
                 variant="outline" 
                 size="lg"
                 className="w-full sm:w-auto h-14 px-8 text-lg border-2 hover:bg-slate-50 rounded-xl"
               >
-                View Demo
+                {t('hero.secondaryCta')}
               </Button>
             </div>
 

@@ -7,8 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Loader2, Mail, Send } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export function ContactForm() {
+  const { t } = useTranslation();
   const mutation = useCreateInquiry();
   
   const form = useForm<InsertInquiry>({
@@ -37,10 +39,10 @@ export function ContactForm() {
         <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 md:p-12 shadow-2xl">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">
-              Ready to automate your sales?
+              {t('contact.title')}
             </h2>
             <p className="text-slate-300 text-lg">
-              Join the waitlist or get in touch for a custom demo. We're rolling out access to new users every week.
+              {t('contact.subtitle')}
             </p>
           </div>
 
@@ -51,7 +53,7 @@ export function ContactForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-slate-200">Email Address</FormLabel>
+                    <FormLabel className="text-slate-200">{t('contact.email')}</FormLabel>
                     <FormControl>
                       <div className="relative">
                         <Mail className="absolute left-3 top-3 h-5 w-5 text-slate-400" />
@@ -72,7 +74,7 @@ export function ContactForm() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-slate-200">Message (Optional)</FormLabel>
+                    <FormLabel className="text-slate-200">{t('contact.message')}</FormLabel>
                     <FormControl>
                       <Textarea 
                         placeholder="Tell us about your business needs..." 
@@ -94,11 +96,11 @@ export function ContactForm() {
                 {mutation.isPending ? (
                   <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                    Sending...
+                    {t('contact.sending')}
                   </>
                 ) : (
                   <>
-                    Join Waitlist <Send className="ml-2 h-5 w-5" />
+                    {t('contact.submit')} <Send className="ml-2 h-5 w-5" />
                   </>
                 )}
               </Button>

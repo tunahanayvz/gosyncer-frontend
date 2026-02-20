@@ -77,6 +77,7 @@ export function ContactForm() {
                       <Textarea 
                         placeholder="Tell us about your business needs..." 
                         {...field} 
+                        value={field.value || ""}
                         className="min-h-[120px] bg-white/10 border-white/20 text-white placeholder:text-slate-500 focus:bg-white/20 focus:border-blue-400 transition-all rounded-xl resize-none"
                       />
                     </FormControl>

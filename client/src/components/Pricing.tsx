@@ -2,12 +2,15 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import { AuthModal } from "./AuthModal";
 
 export function Pricing() {
   const { t } = useTranslation();
+  const [showAuth, setShowAuth] = useState(false);
   
   const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    setShowAuth(true);
   };
 
   const tiers = [
@@ -126,6 +129,7 @@ export function Pricing() {
           ))}
         </div>
       </div>
+      <AuthModal isOpen={showAuth} onClose={() => setShowAuth(false)} mode="register" />
     </section>
   );
 }

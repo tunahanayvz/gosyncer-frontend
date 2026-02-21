@@ -83,6 +83,7 @@ export function AuthModal({ isOpen, onClose, mode }: AuthModalProps) {
           description: "Welcome back! Redirecting to dashboard...",
         });
       } else {
+        localStorage.setItem("token", data.token);
         toast({
           title: "Registration Successful",
           description: "Your account has been created. Redirecting to dashboard...",

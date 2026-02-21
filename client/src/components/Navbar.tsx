@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Box, ShoppingBag, Globe, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import { AuthModal } from "./AuthModal";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,6 +20,7 @@ const languages = [
 
 export function Navbar() {
   const { t, i18n } = useTranslation();
+  const [authMode, setAuthMode] = useState<"login" | "register" | null>(null);
   
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -84,7 +87,15 @@ export function Navbar() {
             </DropdownMenu>
 
             <Button 
-              onClick={() => scrollToSection("contact")}
+              variant="ghost"
+              onClick={() => setAuthMode("login")}
+              className="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
+            >
+              Login
+            </Button>
+
+            <Button 
+              onClick={() => setAuthMode("register")}
               className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20 transition-all hover:scale-105"
             >
               {t('hero.cta')}
@@ -92,6 +103,11 @@ export function Navbar() {
           </div>
         </div>
       </div>
+      <AuthModal 
+        isOpen={authMode !== null} 
+        onClose={() => setAuthMode(null)} 
+        mode={authMode || "login"} 
+      />
     </nav>
   );
 }

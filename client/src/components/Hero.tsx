@@ -2,9 +2,12 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useState } from "react";
+import { AuthModal } from "./AuthModal";
 
 export function Hero() {
   const { t } = useTranslation();
+  const [showAuth, setShowAuth] = useState(false);
   
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
@@ -42,7 +45,7 @@ export function Hero() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button 
                 size="lg" 
-                onClick={scrollToContact}
+                onClick={() => setShowAuth(true)}
                 className="w-full sm:w-auto h-14 px-8 text-lg bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xl shadow-blue-600/20 transition-all hover:-translate-y-1"
               >
                 {t('hero.cta')} <ArrowRight className="ml-2 w-5 h-5" />
@@ -55,6 +58,8 @@ export function Hero() {
                 {t('hero.secondaryCta')}
               </Button>
             </div>
+            
+            <AuthModal isOpen={showAuth} onClose={() => setShowAuth(false)} mode="register" />
 
             <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm font-medium text-slate-500">
               <div className="flex items-center gap-2">

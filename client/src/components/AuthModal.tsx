@@ -23,7 +23,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-const API_BASE_URL = "https://dd6e-176-88-137-188.ngrok-free.app";
+const API_BASE_URL = "https://f7a2-176-88-137-188.ngrok-free.app";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),

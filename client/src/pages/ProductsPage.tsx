@@ -62,22 +62,22 @@ export default function ProductsPage() {
   }, [selectedCategory]);
 
   const fetchProducts = async () => {
+    if (!selectedCategory) return;
     setIsLoading(true);
     try {
-      // Using the provided backend endpoint
-      // const response = await fetch(`https://f7a2-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}`);
-      // Since I can't guarantee the ngrok is live during build, I'll mock the data for visual consistency if fetch fails
-      // but the intent is to use the real API.
+      const response = await fetch(`https://c06c-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}`);
+      const data = await response.json();
       
-      // Mock data for step 3 preview as requested
-      const mockProducts: Product[] = [
-        { id: "1", name: "HEKTAR", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=200&q=80", ikeaPrice: 499, ozonPrice: 24.99, stock: "In Stock" },
-        { id: "2", name: "RANARP", image: "https://images.unsplash.com/photo-1534073828943-f801091bb18c?w=200&q=80", ikeaPrice: 349, ozonPrice: 17.50, stock: "In Stock" },
-        { id: "3", name: "NYMÅNE", image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=200&q=80", ikeaPrice: 599, ozonPrice: 29.99, stock: "Limited" },
-        { id: "4", name: "TERTIAL", image: "https://images.unsplash.com/photo-1534073828943-f801091bb18c?w=200&q=80", ikeaPrice: 199, ozonPrice: 9.99, stock: "In Stock" },
-        { id: "5", name: "FORSÅ", image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=200&q=80", ikeaPrice: 299, ozonPrice: 14.99, stock: "Out of Stock" },
-      ];
-      setProducts(mockProducts);
+      const mappedProducts: Product[] = data.products.map((p: any) => ({
+        id: p.id || Math.random().toString(),
+        name: p.name,
+        image: p.thumbnail,
+        ikeaPrice: p.price_try,
+        ozonPrice: p.price_usd,
+        stock: p.stock
+      }));
+      
+      setProducts(mappedProducts);
       setStep(3);
     } catch (error) {
       console.error("Failed to fetch products", error);

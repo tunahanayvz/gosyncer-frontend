@@ -11,7 +11,8 @@ import {
   LogOut,
   User as UserIcon,
   ShoppingBag,
-  CreditCard
+  CreditCard,
+  Settings
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -88,7 +89,16 @@ export default function Dashboard() {
             </h1>
             <p className="text-slate-500 mt-1">Manage your IKEA to Ozon product synchronization.</p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <Button 
+              variant="outline"
+              onClick={() => setLocation("/api-settings")}
+              className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl h-11 px-6"
+              data-testid="button-api-connection"
+            >
+              <Settings className="w-5 h-5 mr-2" />
+              API Connection
+            </Button>
             <Button 
               variant="outline"
               onClick={() => setLocation("/subscription")}

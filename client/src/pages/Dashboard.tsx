@@ -18,7 +18,8 @@ import {
   ExternalLink,
   ShieldCheck,
   ShieldAlert,
-  Settings2
+  Settings2,
+  HelpCircle
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
@@ -91,6 +92,15 @@ export default function Dashboard() {
               <UserIcon className="w-4 h-4 text-slate-500" />
               <span className="text-sm font-medium text-slate-700">{user.name}</span>
             </div>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={() => setLocation("/faq")}
+              className="text-slate-600 hover:text-blue-600"
+            >
+              <HelpCircle className="w-4 h-4 mr-2" />
+              FAQ
+            </Button>
             <Button 
               variant="ghost" 
               size="sm" 

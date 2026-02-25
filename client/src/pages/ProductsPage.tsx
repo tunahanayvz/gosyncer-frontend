@@ -55,6 +55,8 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
+  const [totalCount, setTotalCount] = useState(0);
+
   useEffect(() => {
     if (selectedCategory) {
       fetchProducts();
@@ -64,11 +66,20 @@ export default function ProductsPage() {
   const fetchProducts = async () => {
     if (!selectedCategory) return;
     setIsLoading(true);
+    console.log("Fetching products for category:", selectedCategory);
     try {
       const response = await fetch(`https://c06c-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}`);
       const data = await response.json();
       
-      const mappedProducts: Product[] = data.products.map((p: any) => ({
+      console.log("API response for category:", selectedCategory, data);
+      
+      if (!data.products) {
+        throw new Error("No products found in response");
+      }
+
+      setTotalCount(data.products.length);
+      
+      const mappedProducts: Product[] = data.products.slice(0, 5).map((p: any) => ({
         id: p.id || Math.random().toString(),
         name: p.name,
         image: p.thumbnail,
@@ -213,7 +224,7 @@ export default function ProductsPage() {
                 <div className="relative py-12 px-6 bg-slate-50/80 backdrop-blur-sm flex flex-col items-center justify-center border-t border-slate-200">
                   <div className="flex items-center gap-3 text-slate-900 font-bold text-xl mb-4">
                     <Lock className="w-6 h-6 text-blue-600" />
-                    <span>🔒 295 more products. Upgrade to view all</span>
+                    <span>🔒 {totalCount - 5 > 0 ? totalCount - 5 : 295} more products. Upgrade to view all</span>
                   </div>
                   <p className="text-slate-500 mb-8 max-w-md text-center">
                     You've reached the preview limit for free accounts. Unlock your full potential by upgrading to a professional plan.

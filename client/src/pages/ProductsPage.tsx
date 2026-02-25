@@ -41,8 +41,8 @@ const BRANDS = [
 ];
 
 const CATEGORIES = [
-  { id: "lambalar", name: "Lambalar", count: 320 },
-  { id: "kulplar", name: "Kulplar", count: 150 }
+  { id: "lambalar", name: "Lambalar" },
+  { id: "kulplar", name: "Kulplar" }
 ];
 
 export default function ProductsPage() {
@@ -55,6 +55,26 @@ export default function ProductsPage() {
 
   const [totalCount, setTotalCount] = useState(0);
 
+  const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    const fetchCounts = async () => {
+      const counts: Record<string, number> = {};
+      for (const cat of CATEGORIES) {
+        try {
+          const res = await fetch(`https://2644-176-88-137-188.ngrok-free.app/products?category=${cat.id}`);
+          const data = await res.json();
+          counts[cat.id] = data.total || 0;
+        } catch (e) {
+          console.error(`Failed to fetch count for ${cat.id}`, e);
+          counts[cat.id] = 0;
+        }
+      }
+      setCategoryCounts(counts);
+    };
+    fetchCounts();
+  }, []);
+
   useEffect(() => {
     if (selectedCategory) {
       fetchProducts();
@@ -64,14 +84,11 @@ export default function ProductsPage() {
   const fetchProducts = async () => {
     if (!selectedCategory) return;
     setIsLoading(true);
-    console.log("Fetching products for category:", selectedCategory);
     try {
       const response = await fetch(`https://2644-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}`);
       const data = await response.json();
       
-      const total = data.products?.length || 0;
-      console.log(`Debug: ${selectedCategory} - total: ${total}, remaining: ${Math.max(0, total - 5)}`);
-      
+      const total = data.total || 0;
       setTotalCount(total);
       
       const mappedProducts: Product[] = (data.products || []).slice(0, 5).map((p: any) => ({
@@ -158,7 +175,9 @@ export default function ProductsPage() {
                       <SelectItem key={cat.id} value={cat.id}>
                         <div className="flex justify-between items-center w-full min-w-[300px]">
                           <span>{cat.name}</span>
-                          <span className="text-xs text-slate-400 font-medium bg-slate-100 px-2 py-1 rounded-md">{cat.count} items</span>
+                          <span className="text-xs text-slate-400 font-medium bg-slate-100 px-2 py-1 rounded-md">
+                            {categoryCounts[cat.id] !== undefined ? categoryCounts[cat.id] : "..."} items
+                          </span>
                         </div>
                       </SelectItem>
                     ))}

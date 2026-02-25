@@ -32,19 +32,10 @@ interface User {
 export default function Dashboard() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const [user, setUser] = useState<User | null>(null);
   const [apiConnected, setApiConnected] = useState(false);
   const [recentActivity, setRecentActivity] = useState<{id: string, action: string, time: string}[]>([]);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      setLocation("/");
-      return;
-    }
-
-    setUser({ name: "User", email: "" }); 
-    
     // Mock recent activity
     setRecentActivity([
       { id: "1", action: "Connected Ozon API", time: "2 hours ago" },
@@ -52,16 +43,7 @@ export default function Dashboard() {
       { id: "3", action: "Synced 196 products", time: "Yesterday" },
       { id: "4", action: "User registration", time: "2 days ago" },
     ]);
-  }, [setLocation]);
-
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    toast({
-      title: "Logged out",
-      description: "You have been successfully logged out.",
-    });
-    setLocation("/");
-  };
+  }, []);
 
   const handleManualSync = () => {
     toast({
@@ -70,60 +52,9 @@ export default function Dashboard() {
     });
   };
 
-  if (!user) return null;
-
   return (
-    <div className="min-h-screen bg-slate-50/50">
-      {/* Dashboard Header */}
-      <header className="sticky top-0 z-40 w-full bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center justify-center w-8 h-8 bg-blue-600 rounded shadow-md shadow-blue-600/20">
-              <ShoppingBag className="w-5 h-5 text-white" />
-            </div>
-            <span className="font-display font-bold text-lg text-slate-900 cursor-pointer" onClick={() => setLocation("/dashboard")}>SyncMaster</span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div 
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 cursor-pointer hover:bg-slate-200 transition-colors"
-              onClick={() => setLocation("/settings")}
-            >
-              <UserIcon className="w-4 h-4 text-slate-500" />
-              <span className="text-sm font-medium text-slate-700">{user.name}</span>
-            </div>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              onClick={() => setLocation("/faq")}
-              className="text-slate-600 hover:text-blue-600"
-            >
-              <HelpCircle className="w-4 h-4 mr-2" />
-              FAQ
-            </Button>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              onClick={() => setLocation("/settings")}
-              className="text-slate-600 hover:text-blue-600"
-            >
-              <Settings2 className="w-4 h-4 mr-2" />
-              Settings
-            </Button>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              onClick={handleLogout}
-              className="text-slate-600 hover:text-red-600 hover:bg-red-50"
-            >
-              <LogOut className="w-4 h-4 mr-2" />
-              Logout
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="p-4 sm:p-8">
+      <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
           <div>
             <div className="flex items-center gap-3 mb-2">

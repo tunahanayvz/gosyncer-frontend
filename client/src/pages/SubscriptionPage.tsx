@@ -53,7 +53,7 @@ export default function SubscriptionPage() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="min-h-screen bg-slate-50/50 py-12">
+    <div className="py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <Button 
           variant="ghost" 

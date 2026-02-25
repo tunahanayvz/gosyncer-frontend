@@ -11,17 +11,41 @@ import SubscriptionPage from "@/pages/SubscriptionPage";
 import ApiSettingsPage from "@/pages/ApiSettingsPage";
 import SettingsPage from "@/pages/SettingsPage";
 import FAQPage from "@/pages/FAQPage";
+import { DashboardLayout } from "@/components/DashboardLayout";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/dashboard" component={Dashboard} />
-      <Route path="/products" component={ProductsPage} />
-      <Route path="/subscription" component={SubscriptionPage} />
-      <Route path="/api-settings" component={ApiSettingsPage} />
-      <Route path="/settings" component={SettingsPage} />
       <Route path="/faq" component={FAQPage} />
+      
+      {/* Dashboard Routes with Sidebar */}
+      <Route path="/dashboard">
+        <DashboardLayout>
+          <Dashboard />
+        </DashboardLayout>
+      </Route>
+      <Route path="/products">
+        <DashboardLayout>
+          <ProductsPage />
+        </DashboardLayout>
+      </Route>
+      <Route path="/api-settings">
+        <DashboardLayout>
+          <ApiSettingsPage />
+        </DashboardLayout>
+      </Route>
+      <Route path="/subscription">
+        <DashboardLayout>
+          <SubscriptionPage />
+        </DashboardLayout>
+      </Route>
+      <Route path="/settings">
+        <DashboardLayout>
+          <SettingsPage />
+        </DashboardLayout>
+      </Route>
+      
       <Route component={NotFound} />
     </Switch>
   );

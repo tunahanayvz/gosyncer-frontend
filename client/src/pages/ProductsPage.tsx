@@ -68,7 +68,7 @@ export default function ProductsPage() {
     setIsLoading(true);
     console.log("Fetching products for category:", selectedCategory);
     try {
-      const response = await fetch(`https://c06c-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}`);
+      const response = await fetch(`https://2644-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}`);
       const data = await response.json();
       
       console.log("API response for category:", selectedCategory, data);

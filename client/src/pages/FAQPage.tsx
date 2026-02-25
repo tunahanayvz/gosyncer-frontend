@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -121,6 +121,14 @@ export default function FAQPage() {
   const [, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
 
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      setLocation("/");
+    }
+  };
+
   const filteredFaqs = FAQ_DATA.map(section => ({
     ...section,
     questions: section.questions.filter(
@@ -134,7 +142,7 @@ export default function FAQPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Button 
           variant="ghost" 
-          onClick={() => window.history.back()}
+          onClick={handleBack}
           className="mb-8 text-slate-600 hover:text-blue-600"
         >
           <ChevronLeft className="w-4 h-4 mr-2" />

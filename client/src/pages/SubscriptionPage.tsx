@@ -65,24 +65,20 @@ export default function SubscriptionPage() {
           Back to Dashboard
         </Button>
 
-        {/* Free Trial Banner */}
-        <div className="mb-12 relative overflow-hidden bg-blue-600 rounded-2xl p-6 text-white shadow-xl shadow-blue-600/20">
-          <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div className="flex items-center gap-3">
-              <div className="bg-white/20 p-2 rounded-lg">
-                <Sparkles className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h2 className="text-xl font-bold">Start your journey today</h2>
-                <p className="text-blue-100">Every plan includes a 7-day free trial. No credit card required to start.</p>
-              </div>
+        {/* Sales Banner */}
+        <div className="mb-12 relative overflow-hidden bg-blue-600 rounded-2xl p-8 text-white shadow-xl shadow-blue-600/20">
+          <div className="relative z-10 flex flex-col items-center justify-center text-center gap-4">
+            <div className="bg-white/20 p-3 rounded-full">
+              <Sparkles className="w-8 h-8 text-white" />
             </div>
-            <Button variant="secondary" className="bg-white text-blue-600 hover:bg-blue-50 whitespace-nowrap" data-testid="button-start-trial">
-              Start Free Trial
-            </Button>
+            <div className="max-w-2xl">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-2">🚀 Start automating your IKEA → Ozon business today</h2>
+              <p className="text-blue-100 text-lg">Choose your plan and get instant access to professional synchronization tools.</p>
+            </div>
           </div>
           {/* Decorative elements */}
           <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-64 h-64 bg-blue-400/20 rounded-full blur-3xl"></div>
         </div>
 
         <div className="text-center mb-12">

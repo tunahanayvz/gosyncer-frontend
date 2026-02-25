@@ -53,7 +53,27 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const [totalCount, setTotalCount] = useState(0);
+  const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    // Fetch counts for all categories
+    const fetchCounts = async () => {
+      const counts: Record<string, number> = {};
+      for (const cat of CATEGORIES) {
+        try {
+          const res = await fetch(`https://2644-176-88-137-188.ngrok-free.app/products?category=${cat.id}`);
+          const data = await res.json();
+          counts[cat.id] = data.products?.length || 0;
+          console.log(`Debug: Category ${cat.id} total:`, counts[cat.id]);
+        } catch (e) {
+          console.error(`Failed to fetch count for ${cat.id}`, e);
+          counts[cat.id] = 0;
+        }
+      }
+      setCategoryCounts(counts);
+    };
+    fetchCounts();
+  }, []);
 
   useEffect(() => {
     if (selectedCategory) {
@@ -69,15 +89,13 @@ export default function ProductsPage() {
       const response = await fetch(`https://2644-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}`);
       const data = await response.json();
       
-      console.log("API response for category:", selectedCategory, data);
+      const total = data.products?.length || 0;
+      const remaining = Math.max(0, total - 5);
+      console.log(`Debug: ${selectedCategory} - total: ${total}, remaining: ${remaining}`);
       
-      if (!data.products) {
-        throw new Error("No products found in response");
-      }
-
-      setTotalCount(data.products.length);
+      setTotalCount(total);
       
-      const mappedProducts: Product[] = data.products.slice(0, 5).map((p: any) => ({
+      const mappedProducts: Product[] = (data.products || []).slice(0, 5).map((p: any) => ({
         id: p.id || Math.random().toString(),
         name: p.name,
         image: p.thumbnail,
@@ -161,7 +179,9 @@ export default function ProductsPage() {
                       <SelectItem key={cat.id} value={cat.id}>
                         <div className="flex justify-between items-center w-full min-w-[300px]">
                           <span>{cat.name}</span>
-                          <span className="text-xs text-slate-400 font-medium bg-slate-100 px-2 py-1 rounded-md">{cat.count} items</span>
+                          <span className="text-xs text-slate-400 font-medium bg-slate-100 px-2 py-1 rounded-md">
+                            {categoryCounts[cat.id] !== undefined ? categoryCounts[cat.id] : "..."} items
+                          </span>
                         </div>
                       </SelectItem>
                     ))}

@@ -10,7 +10,8 @@ import {
   Plus, 
   LogOut,
   User as UserIcon,
-  ShoppingBag
+  ShoppingBag,
+  CreditCard
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -87,13 +88,25 @@ export default function Dashboard() {
             </h1>
             <p className="text-slate-500 mt-1">Manage your IKEA to Ozon product synchronization.</p>
           </div>
-          <Button 
-            onClick={() => setLocation("/products")}
-            className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20 transition-all hover:scale-105 rounded-xl h-11 px-6"
-          >
-            <Plus className="w-5 h-5 mr-2" />
-            Add Products from IKEA
-          </Button>
+          <div className="flex items-center gap-4">
+            <Button 
+              variant="outline"
+              onClick={() => setLocation("/subscription")}
+              className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl h-11 px-6"
+              data-testid="button-manage-subscription"
+            >
+              <CreditCard className="w-5 h-5 mr-2" />
+              Subscription
+            </Button>
+            <Button 
+              onClick={() => setLocation("/products")}
+              className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-600/20 transition-all hover:scale-105 rounded-xl h-11 px-6"
+              data-testid="button-add-products"
+            >
+              <Plus className="w-5 h-5 mr-2" />
+              Add Products from IKEA
+            </Button>
+          </div>
         </div>
 
         {/* Stats Grid */}

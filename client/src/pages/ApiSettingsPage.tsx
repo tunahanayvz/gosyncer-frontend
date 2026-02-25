@@ -58,13 +58,26 @@ export default function ApiSettingsPage() {
     const isValid = await form.trigger();
     if (!isValid) return;
 
+    const values = form.getValues();
     setIsTesting(true);
+    console.log("Testing Ozon connection with:", { client_id: values.clientId, api_key: "********" });
     try {
-      // Logic for testing connection
-      await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate API call
+      const response = await fetch("https://2644-176-88-137-188.ngrok-free.app/api/ozon-credentials", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ client_id: values.clientId, api_key: values.apiKey, test_only: true })
+      });
+      
+      const data = await response.json();
+      console.log("Ozon test response:", data);
+
+      if (!response.ok) {
+        throw new Error(data.message || "Connection failed");
+      }
+
       toast({
         title: "Connection Successful",
-        description: "Your Ozon API credentials are valid.",
+        description: data.message || "Your Ozon API credentials are valid.",
       });
     } catch (error: any) {
       toast({
@@ -79,11 +92,24 @@ export default function ApiSettingsPage() {
 
   const onSave = async (values: ApiSettingsValues) => {
     setIsSaving(true);
+    console.log("Saving Ozon credentials:", { client_id: values.clientId, api_key: "********" });
     try {
-      await apiRequest("POST", "/api/ozon-credentials", values);
+      const response = await fetch("https://2644-176-88-137-188.ngrok-free.app/api/ozon-credentials", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ client_id: values.clientId, api_key: values.apiKey })
+      });
+
+      const data = await response.json();
+      console.log("Ozon save response:", data);
+
+      if (!response.ok) {
+        throw new Error(data.message || "Failed to save settings");
+      }
+
       toast({
         title: "Settings Saved",
-        description: "Your API credentials have been updated successfully.",
+        description: data.message || "Your API credentials have been updated successfully.",
       });
     } catch (error: any) {
       toast({

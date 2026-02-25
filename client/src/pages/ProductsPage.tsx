@@ -42,9 +42,7 @@ const BRANDS = [
 
 const CATEGORIES = [
   { id: "lambalar", name: "Lambalar", count: 320 },
-  { id: "kulplar", name: "Kulplar", count: 150 },
-  { id: "cerceveler", name: "Çerçeveler", count: 85 },
-  { id: "sepetler", name: "Sepetler", count: 110 }
+  { id: "kulplar", name: "Kulplar", count: 150 }
 ];
 
 export default function ProductsPage() {
@@ -224,7 +222,7 @@ export default function ProductsPage() {
                 <div className="relative py-12 px-6 bg-slate-50/80 backdrop-blur-sm flex flex-col items-center justify-center border-t border-slate-200">
                   <div className="flex items-center gap-3 text-slate-900 font-bold text-xl mb-4">
                     <Lock className="w-6 h-6 text-blue-600" />
-                    <span>🔒 {totalCount - 5 > 0 ? totalCount - 5 : 295} more products. Upgrade to view all</span>
+                    <span>🔒 {Math.max(0, totalCount - 5)} more products. Upgrade to view all</span>
                   </div>
                   <p className="text-slate-500 mb-8 max-w-md text-center">
                     You've reached the preview limit for free accounts. Unlock your full potential by upgrading to a professional plan.

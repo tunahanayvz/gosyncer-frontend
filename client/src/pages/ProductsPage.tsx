@@ -53,27 +53,7 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({});
-
-  useEffect(() => {
-    // Fetch counts for all categories
-    const fetchCounts = async () => {
-      const counts: Record<string, number> = {};
-      for (const cat of CATEGORIES) {
-        try {
-          const res = await fetch(`https://2644-176-88-137-188.ngrok-free.app/products?category=${cat.id}`);
-          const data = await res.json();
-          counts[cat.id] = data.products?.length || 0;
-          console.log(`Debug: Category ${cat.id} total:`, counts[cat.id]);
-        } catch (e) {
-          console.error(`Failed to fetch count for ${cat.id}`, e);
-          counts[cat.id] = 0;
-        }
-      }
-      setCategoryCounts(counts);
-    };
-    fetchCounts();
-  }, []);
+  const [totalCount, setTotalCount] = useState(0);
 
   useEffect(() => {
     if (selectedCategory) {
@@ -90,8 +70,7 @@ export default function ProductsPage() {
       const data = await response.json();
       
       const total = data.products?.length || 0;
-      const remaining = Math.max(0, total - 5);
-      console.log(`Debug: ${selectedCategory} - total: ${total}, remaining: ${remaining}`);
+      console.log(`Debug: ${selectedCategory} - total: ${total}, remaining: ${Math.max(0, total - 5)}`);
       
       setTotalCount(total);
       
@@ -179,9 +158,7 @@ export default function ProductsPage() {
                       <SelectItem key={cat.id} value={cat.id}>
                         <div className="flex justify-between items-center w-full min-w-[300px]">
                           <span>{cat.name}</span>
-                          <span className="text-xs text-slate-400 font-medium bg-slate-100 px-2 py-1 rounded-md">
-                            {categoryCounts[cat.id] !== undefined ? categoryCounts[cat.id] : "..."} items
-                          </span>
+                          <span className="text-xs text-slate-400 font-medium bg-slate-100 px-2 py-1 rounded-md">{cat.count} items</span>
                         </div>
                       </SelectItem>
                     ))}

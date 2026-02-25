@@ -9,6 +9,7 @@ import Dashboard from "@/pages/Dashboard";
 import ProductsPage from "@/pages/ProductsPage";
 import SubscriptionPage from "@/pages/SubscriptionPage";
 import ApiSettingsPage from "@/pages/ApiSettingsPage";
+import SettingsPage from "@/pages/SettingsPage";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/products" component={ProductsPage} />
       <Route path="/subscription" component={SubscriptionPage} />
       <Route path="/api-settings" component={ApiSettingsPage} />
+      <Route path="/settings" component={SettingsPage} />
       <Route component={NotFound} />
     </Switch>
   );

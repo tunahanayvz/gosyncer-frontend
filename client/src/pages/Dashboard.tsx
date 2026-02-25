@@ -17,7 +17,8 @@ import {
   Clock,
   ExternalLink,
   ShieldCheck,
-  ShieldAlert
+  ShieldAlert,
+  Settings2
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
@@ -83,10 +84,22 @@ export default function Dashboard() {
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200">
+            <div 
+              className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 cursor-pointer hover:bg-slate-200 transition-colors"
+              onClick={() => setLocation("/settings")}
+            >
               <UserIcon className="w-4 h-4 text-slate-500" />
               <span className="text-sm font-medium text-slate-700">{user.name}</span>
             </div>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={() => setLocation("/settings")}
+              className="text-slate-600 hover:text-blue-600"
+            >
+              <Settings2 className="w-4 h-4 mr-2" />
+              Settings
+            </Button>
             <Button 
               variant="ghost" 
               size="sm" 

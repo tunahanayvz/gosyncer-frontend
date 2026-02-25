@@ -26,6 +26,14 @@ const FAQ_DATA = [
       {
         q: "Is there a setup fee?",
         a: "No, there are no setup fees. You only pay the monthly subscription for the plan you choose."
+      },
+      {
+        q: "Do I need a special Ozon account?",
+        a: "You need an active Ozon Seller account with access to the Seller Center to generate API keys."
+      },
+      {
+        q: "Can I use SyncMaster on my mobile phone?",
+        a: "Yes, SyncMaster is fully responsive and works on mobile devices, although product management is easiest on a desktop."
       }
     ]
   },
@@ -44,6 +52,14 @@ const FAQ_DATA = [
       {
         q: "What happens if an IKEA product goes out of stock?",
         a: "SyncMaster monitors IKEA stock levels and automatically updates your Ozon listing status to prevent overselling."
+      },
+      {
+        q: "Which product categories are supported?",
+        a: "Currently we support Lambalar (Lamps) and Kulplar (Handles), with more categories like Çerçeveler and Sepetler coming soon."
+      },
+      {
+        q: "Does SyncMaster translate product descriptions?",
+        a: "Yes, we provide automated optimization for product names and descriptions to fit Ozon marketplace standards."
       }
     ]
   },
@@ -56,12 +72,20 @@ const FAQ_DATA = [
         a: "Yes, you can cancel your subscription at any time from the 'Subscription' page. Your access will continue until the end of your current billing period."
       },
       {
-        q: "Do you offer a free trial?",
+        q: "Is there a free trial?",
         a: "We currently focus on providing immediate access to our professional tools upon plan selection to get your business automated as quickly as possible."
       },
       {
         q: "What payment methods do you accept?",
         a: "We accept all major credit cards and secure online payment methods through our billing partner."
+      },
+      {
+        q: "Will I get an invoice for my payment?",
+        a: "Yes, a digital invoice is automatically generated and sent to your email after every successful payment."
+      },
+      {
+        q: "Can I change my plan later?",
+        a: "Absolutely. You can upgrade or downgrade your plan at any time. Pricing will be prorated for the remaining period."
       }
     ]
   },
@@ -70,7 +94,7 @@ const FAQ_DATA = [
     icon: <MessageCircle className="w-5 h-5 text-blue-600" />,
     questions: [
       {
-        q: "How do I contact support?",
+        q: "How do I get support?",
         a: "You can reach our support team via the 'Help' button in your dashboard or by emailing support@syncmaster.com."
       },
       {
@@ -80,6 +104,14 @@ const FAQ_DATA = [
       {
         q: "Do you provide custom integrations?",
         a: "Yes, custom integrations are available for our Enterprise plan customers. Contact our sales team for more details."
+      },
+      {
+        q: "Is my data secure?",
+        a: "We use bank-level encryption (AES-256) to protect your API keys and personal data. Your credentials never leave our secure environment."
+      },
+      {
+        q: "What happens if the Ozon API is down?",
+        a: "SyncMaster will automatically retry the synchronization once the Ozon services are back online."
       }
     ]
   }
@@ -102,11 +134,11 @@ export default function FAQPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Button 
           variant="ghost" 
-          onClick={() => setLocation("/dashboard")}
+          onClick={() => window.history.back()}
           className="mb-8 text-slate-600 hover:text-blue-600"
         >
           <ChevronLeft className="w-4 h-4 mr-2" />
-          Back to Dashboard
+          Back
         </Button>
 
         <div className="text-center mb-12">

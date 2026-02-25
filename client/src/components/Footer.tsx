@@ -38,6 +38,15 @@ export function Footer() {
           </div>
 
           <div>
+            <h4 className="font-bold text-slate-900 mb-4">Support</h4>
+            <ul className="space-y-2 text-sm text-slate-600">
+              <li><a href="/faq" className="hover:text-blue-600">FAQ</a></li>
+              <li><a href="#" className="hover:text-blue-600">Contact</a></li>
+              <li><a href="#" className="hover:text-blue-600">Terms</a></li>
+            </ul>
+          </div>
+
+          <div>
             <h4 className="font-bold text-slate-900 mb-4">Legal</h4>
             <ul className="space-y-2 text-sm text-slate-600">
               <li><a href="#" className="hover:text-blue-600">Privacy Policy</a></li>

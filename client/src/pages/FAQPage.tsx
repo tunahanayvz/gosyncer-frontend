@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { useLocation } from "wouter";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -94,7 +96,7 @@ const FAQ_DATA = [
     icon: <MessageCircle className="w-5 h-5 text-blue-600" />,
     questions: [
       {
-        q: "How do I get support?",
+        q: "How do I contact support?",
         a: "You can reach our support team via the 'Help' button in your dashboard or by emailing support@syncmaster.com."
       },
       {
@@ -138,8 +140,9 @@ export default function FAQPage() {
   })).filter(section => section.questions.length > 0);
 
   return (
-    <div className="min-h-screen bg-slate-50/50 py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50/50">
+      <Navbar />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <Button 
           variant="ghost" 
           onClick={handleBack}
@@ -218,6 +221,7 @@ export default function FAQPage() {
           </Button>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

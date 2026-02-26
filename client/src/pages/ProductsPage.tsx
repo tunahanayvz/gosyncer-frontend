@@ -42,7 +42,8 @@ const BRANDS = [
 
 const CATEGORIES = [
   { id: "lambalar", name: "Lambalar" },
-  { id: "kulplar", name: "Kulplar" }
+  { id: "kulplar", name: "Kulplar" },
+  { id: "mumlar", name: "Mumlar" }
 ];
 
 export default function ProductsPage() {

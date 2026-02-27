@@ -92,7 +92,7 @@ export default function SettingsPage() {
   const onUpdateProfile = async (values: ProfileValues) => {
     setIsUpdatingProfile(true);
     try {
-      const response = await fetch("https://2644-176-88-137-188.ngrok-free.app/user/profile", {
+      const response = await fetch("https://98d1-176-88-137-188.ngrok-free.app/user/profile", {
         method: "PUT",
         headers: { 
           "Content-Type": "application/json",
@@ -112,7 +112,7 @@ export default function SettingsPage() {
   const onChangePassword = async (values: PasswordValues) => {
     setIsChangingPassword(true);
     try {
-      const response = await fetch("https://2644-176-88-137-188.ngrok-free.app/user/password", {
+      const response = await fetch("https://98d1-176-88-137-188.ngrok-free.app/user/password", {
         method: "PUT",
         headers: { 
           "Content-Type": "application/json",

@@ -62,7 +62,7 @@ export default function ApiSettingsPage() {
     setIsTesting(true);
     console.log("Testing Ozon connection with:", { client_id: values.clientId, api_key: "********" });
     try {
-      const response = await fetch("https://2644-176-88-137-188.ngrok-free.app/api/ozon-credentials", {
+      const response = await fetch("https://98d1-176-88-137-188.ngrok-free.app/api/ozon-credentials", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ client_id: values.clientId, api_key: values.apiKey, test_only: true })
@@ -94,7 +94,7 @@ export default function ApiSettingsPage() {
     setIsSaving(true);
     console.log("Saving Ozon credentials:", { client_id: values.clientId, api_key: "********" });
     try {
-      const response = await fetch("https://2644-176-88-137-188.ngrok-free.app/api/ozon-credentials", {
+      const response = await fetch("https://98d1-176-88-137-188.ngrok-free.app/api/ozon-credentials", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ client_id: values.clientId, api_key: values.apiKey })

@@ -39,21 +39,13 @@ const apiSettingsSchema = z.object({
   apiKey: z.string().min(1, "API Key is required"),
 });
 
-const profitMarginSchema = z.object({
-  lambalar: z.coerce.number().min(0),
-  kulplar: z.coerce.number().min(0),
-  mumlar: z.coerce.number().min(0),
-});
-
 type ApiSettingsValues = z.infer<typeof apiSettingsSchema>;
-type ProfitMarginValues = z.infer<typeof profitMarginSchema>;
 
 export default function ApiSettingsPage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [isTesting, setIsTesting] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-  const [isSavingMargins, setIsSavingMargins] = useState(false);
 
   const form = useForm<ApiSettingsValues>({
     resolver: zodResolver(apiSettingsSchema),
@@ -62,34 +54,6 @@ export default function ApiSettingsPage() {
       apiKey: "",
     },
   });
-
-  const marginForm = useForm<ProfitMarginValues>({
-    resolver: zodResolver(profitMarginSchema),
-    defaultValues: {
-      lambalar: 100,
-      kulplar: 100,
-      mumlar: 100,
-    },
-  });
-
-  useEffect(() => {
-    const fetchMargins = async () => {
-      try {
-        const response = await fetch("https://98d1-176-88-137-188.ngrok-free.app/api/profit-margins");
-        if (response.ok) {
-          const data = await response.json();
-          const margins: any = {};
-          data.forEach((item: any) => {
-            margins[item.category_name] = item.profit_margin;
-          });
-          marginForm.reset(margins);
-        }
-      } catch (error) {
-        console.error("Failed to fetch margins", error);
-      }
-    };
-    fetchMargins();
-  }, []);
 
   const onTestConnection = async () => {
     const isValid = await form.trigger();
@@ -212,73 +176,6 @@ export default function ApiSettingsPage() {
         </div>
 
         <div className="grid gap-8">
-          {/* Profit Margin Settings */}
-          <Card className="border-2 border-slate-200 shadow-xl rounded-2xl overflow-hidden">
-            <CardHeader className="bg-slate-50 border-b border-slate-200">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <Percent className="w-5 h-5 text-blue-600" />
-                Kar Marjı Ayarları
-              </CardTitle>
-              <CardDescription>
-                Kategori bazlı kar marjı yüzdelerini buradan yönetebilirsiniz.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <Form {...marginForm}>
-                <form onSubmit={marginForm.handleSubmit(onSaveMargins)} className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    <FormField
-                      control={marginForm.control}
-                      name="lambalar"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Lambalar (%)</FormLabel>
-                          <FormControl>
-                            <Input type="number" className="h-11 rounded-xl border-2" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={marginForm.control}
-                      name="kulplar"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Kulplar (%)</FormLabel>
-                          <FormControl>
-                            <Input type="number" className="h-11 rounded-xl border-2" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={marginForm.control}
-                      name="mumlar"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Mumlar (%)</FormLabel>
-                          <FormControl>
-                            <Input type="number" className="h-11 rounded-xl border-2" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                  <Button
-                    type="submit"
-                    disabled={isSavingMargins}
-                    className="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg shadow-blue-600/20"
-                  >
-                    {isSavingMargins ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Kaydet"}
-                  </Button>
-                </form>
-              </Form>
-            </CardContent>
-          </Card>
-
           <Card className="border-2 border-slate-200 shadow-xl rounded-2xl overflow-hidden" data-testid="card-api-settings">
             <CardHeader className="bg-slate-50 border-b border-slate-200">
               <CardTitle className="text-lg flex items-center gap-2">

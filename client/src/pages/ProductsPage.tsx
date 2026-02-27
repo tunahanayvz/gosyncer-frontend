@@ -51,6 +51,7 @@ export default function ProductsPage() {
   const [step, setStep] = useState(1);
   const [selectedBrand, setSelectedBrand] = useState("ikea");
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [profitMargin, setProfitMargin] = useState(100);
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -76,17 +77,11 @@ export default function ProductsPage() {
     fetchCounts();
   }, []);
 
-  useEffect(() => {
-    if (selectedCategory) {
-      fetchProducts();
-    }
-  }, [selectedCategory]);
-
   const fetchProducts = async () => {
     if (!selectedCategory) return;
     setIsLoading(true);
     try {
-      const response = await fetch(`https://98d1-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}`);
+      const response = await fetch(`https://98d1-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}&profit_margin=${profitMargin}`);
       const data = await response.json();
       
       const total = data.total || 0;
@@ -163,27 +158,53 @@ export default function ProductsPage() {
             <section className={`transition-all duration-500 ${step >= 2 ? 'opacity-100' : 'opacity-100'}`}>
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">2</div>
-                <h2 className="text-2xl font-bold text-slate-900">Select Category</h2>
+                <h2 className="text-2xl font-bold text-slate-900">Select Category & Margin</h2>
               </div>
 
-              <div className="max-w-md">
-                <Select onValueChange={(val) => setSelectedCategory(val)} value={selectedCategory}>
-                  <SelectTrigger className="h-12 text-lg border-2 rounded-xl focus:ring-blue-600/20">
-                    <SelectValue placeholder="Choose a category" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {CATEGORIES.map((cat) => (
-                      <SelectItem key={cat.id} value={cat.id}>
-                        <div className="flex justify-between items-center w-full min-w-[300px]">
-                          <span>{cat.name}</span>
-                          <span className="text-xs text-slate-400 font-medium bg-slate-100 px-2 py-1 rounded-md">
-                            {categoryCounts[cat.id] !== undefined ? categoryCounts[cat.id] : "..."} items
-                          </span>
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+                <div className="space-y-2">
+                  <label className="text-sm font-bold text-slate-700">Category</label>
+                  <Select onValueChange={(val) => setSelectedCategory(val)} value={selectedCategory}>
+                    <SelectTrigger className="h-12 text-lg border-2 rounded-xl focus:ring-blue-600/20">
+                      <SelectValue placeholder="Choose a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {CATEGORIES.map((cat) => (
+                        <SelectItem key={cat.id} value={cat.id}>
+                          <div className="flex justify-between items-center w-full min-w-[300px]">
+                            <span>{cat.name}</span>
+                            <span className="text-xs text-slate-400 font-medium bg-slate-100 px-2 py-1 rounded-md">
+                              {categoryCounts[cat.id] !== undefined ? categoryCounts[cat.id] : "..."} items
+                            </span>
+                          </div>
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-sm font-bold text-slate-700">Kar Marjı (%)</label>
+                  <div className="flex gap-4">
+                    <div className="relative flex-grow">
+                      <Input
+                        type="number"
+                        min="10"
+                        value={profitMargin}
+                        onChange={(e) => setProfitMargin(Number(e.target.value))}
+                        className="h-12 text-lg border-2 rounded-xl focus:ring-blue-600/20 pl-4 pr-10"
+                      />
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">%</span>
+                    </div>
+                    <Button 
+                      onClick={fetchProducts}
+                      disabled={!selectedCategory || isLoading}
+                      className="h-12 px-8 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-600/20"
+                    >
+                      {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Ürünleri Bul"}
+                    </Button>
+                  </div>
+                </div>
               </div>
             </section>
           )}

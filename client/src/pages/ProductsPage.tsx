@@ -156,20 +156,20 @@ export default function ProductsPage() {
 
           {/* Step 2: Select Category */}
           {selectedBrand && (
-            <section className={`relative z-20 transition-all duration-500 ${step >= 2 ? 'opacity-100' : 'opacity-100'}`}>
+            <section className="relative z-50 transition-all duration-500 opacity-100">
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">2</div>
                 <h2 className="text-2xl font-bold text-slate-900">Select Category & Margin</h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
-                <div className="space-y-2 relative">
+                <div className="space-y-2 relative z-50">
                   <label className="text-sm font-bold text-slate-700">Category</label>
                   <Select onValueChange={(val) => setSelectedCategory(val)} value={selectedCategory}>
-                    <SelectTrigger className="h-12 text-lg border-2 rounded-xl focus:ring-blue-600/20">
+                    <SelectTrigger className="h-12 text-lg border-2 rounded-xl focus:ring-blue-600/20 relative z-50">
                       <SelectValue placeholder="Choose a category" />
                     </SelectTrigger>
-                    <SelectContent className="z-[100]">
+                    <SelectContent className="relative z-[100] bg-white">
                       {CATEGORIES.map((cat) => (
                         <SelectItem key={cat.id} value={cat.id}>
                           <div className="flex justify-between items-center w-full min-w-[300px]">
@@ -212,7 +212,7 @@ export default function ProductsPage() {
 
           {/* Step 3: Product Preview */}
           {step === 3 && (
-            <section className="relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <section className="relative z-0 animate-in fade-in slide-in-from-bottom-4 duration-700">
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">3</div>
                 <h2 className="text-2xl font-bold text-slate-900">Product Preview</h2>

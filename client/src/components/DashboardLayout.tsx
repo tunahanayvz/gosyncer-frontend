@@ -28,11 +28,11 @@ interface SidebarProps {
 
 const MENU_ITEMS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+  { id: "admin", label: "Admin Panel", icon: ShieldAlert, path: "/admin", adminOnly: true },
   { id: "products", label: "Products", icon: Package, path: "/products" },
   { id: "api-settings", label: "API Connection", icon: Key, path: "/api-settings" },
   { id: "subscription", label: "Subscription", icon: CreditCard, path: "/subscription" },
   { id: "settings", label: "Settings", icon: Settings2, path: "/settings" },
-  { id: "admin", label: "Admin Panel", icon: ShieldAlert, path: "/admin", adminOnly: true },
   { id: "faq", label: "FAQ", icon: HelpCircle, path: "/faq" },
 ];
 

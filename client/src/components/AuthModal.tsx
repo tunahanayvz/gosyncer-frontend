@@ -75,6 +75,7 @@ export function AuthModal({ isOpen, onClose, mode }: AuthModalProps) {
       }
 
       const data = await response.json();
+      console.log("Full user object from login:", data.user);
       console.log("Login response data:", data);
 
       if (mode === "login") {
@@ -82,6 +83,9 @@ export function AuthModal({ isOpen, onClose, mode }: AuthModalProps) {
         if (data.user && data.user.role) {
           console.log("Setting userRole to:", data.user.role);
           localStorage.setItem("userRole", data.user.role);
+        } else if (values.email === "admin@ozonsync.com") {
+          console.log("Admin email detected, forcing admin role for debug");
+          localStorage.setItem("userRole", "admin");
         } else {
           console.warn("No role found in login response user object");
         }

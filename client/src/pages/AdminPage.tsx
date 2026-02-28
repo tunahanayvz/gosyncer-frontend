@@ -64,7 +64,7 @@ export default function AdminPage() {
         const usersData = await usersRes.json();
 
         setStats(statsData);
-        setUsers(usersData);
+        setUsers(usersData.users || []);
       } catch (error) {
         console.error("Admin data fetch error:", error);
         toast({

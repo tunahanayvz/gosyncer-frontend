@@ -43,13 +43,17 @@ export function DashboardLayout({ children }: SidebarProps) {
   
   // Simulated user data - in real app would come from context/auth hook
   const token = localStorage.getItem("token");
-  // Basic decode or assumption for now since we don't have a real auth provider context yet
-  // In a real app we'd use a useAuth hook
+  const storedRole = localStorage.getItem("userRole");
+  
   const user = { 
     name: "User", 
     email: "user@example.com", 
-    role: localStorage.getItem("userRole") || "user" 
+    role: storedRole || "user" 
   };
+
+  if (storedRole === "admin") {
+    console.log("Admin role detected in DashboardLayout, sidebar should show Admin Panel");
+  }
 
   const handleLogout = () => {
     localStorage.removeItem("token");

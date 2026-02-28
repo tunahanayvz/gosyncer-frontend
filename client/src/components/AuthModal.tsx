@@ -75,11 +75,15 @@ export function AuthModal({ isOpen, onClose, mode }: AuthModalProps) {
       }
 
       const data = await response.json();
+      console.log("Login response data:", data);
 
       if (mode === "login") {
         localStorage.setItem("token", data.token);
         if (data.user && data.user.role) {
+          console.log("Setting userRole to:", data.user.role);
           localStorage.setItem("userRole", data.user.role);
+        } else {
+          console.warn("No role found in login response user object");
         }
         toast({
           title: "Login Successful",

@@ -15,7 +15,8 @@ import {
   Box,
   ShoppingBag,
   User as UserIcon,
-  Key
+  Key,
+  ShieldAlert
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -31,6 +32,7 @@ const MENU_ITEMS = [
   { id: "api-settings", label: "API Connection", icon: Key, path: "/api-settings" },
   { id: "subscription", label: "Subscription", icon: CreditCard, path: "/subscription" },
   { id: "settings", label: "Settings", icon: Settings2, path: "/settings" },
+  { id: "admin", label: "Admin Panel", icon: ShieldAlert, path: "/admin", adminOnly: true },
   { id: "faq", label: "FAQ", icon: HelpCircle, path: "/faq" },
 ];
 
@@ -39,11 +41,19 @@ export function DashboardLayout({ children }: SidebarProps) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const { toast } = useToast();
   
-  // Simulated user data
-  const user = { name: "User", email: "user@example.com" };
+  // Simulated user data - in real app would come from context/auth hook
+  const token = localStorage.getItem("token");
+  // Basic decode or assumption for now since we don't have a real auth provider context yet
+  // In a real app we'd use a useAuth hook
+  const user = { 
+    name: "User", 
+    email: "user@example.com", 
+    role: localStorage.getItem("userRole") || "user" 
+  };
 
   const handleLogout = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("userRole");
     toast({
       title: "Logged out",
       description: "You have been successfully logged out.",
@@ -52,6 +62,8 @@ export function DashboardLayout({ children }: SidebarProps) {
   };
 
   const NavItem = ({ item }: { item: typeof MENU_ITEMS[0] }) => {
+    if (item.adminOnly && user.role !== "admin") return null;
+    
     const isActive = location === item.path;
     return (
       <Link href={item.path}>

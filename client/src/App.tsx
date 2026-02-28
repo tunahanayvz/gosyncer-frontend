@@ -11,6 +11,7 @@ import SubscriptionPage from "@/pages/SubscriptionPage";
 import ApiSettingsPage from "@/pages/ApiSettingsPage";
 import SettingsPage from "@/pages/SettingsPage";
 import FAQPage from "@/pages/FAQPage";
+import AdminPage from "@/pages/AdminPage";
 import { DashboardLayout } from "@/components/DashboardLayout";
 
 function Router() {
@@ -43,6 +44,11 @@ function Router() {
       <Route path="/settings">
         <DashboardLayout>
           <SettingsPage />
+        </DashboardLayout>
+      </Route>
+      <Route path="/admin">
+        <DashboardLayout>
+          <AdminPage />
         </DashboardLayout>
       </Route>
       

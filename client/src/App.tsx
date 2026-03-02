@@ -12,6 +12,7 @@ import ApiSettingsPage from "@/pages/ApiSettingsPage";
 import SettingsPage from "@/pages/SettingsPage";
 import FAQPage from "@/pages/FAQPage";
 import AdminPage from "@/pages/AdminPage";
+import TermsPage from "@/pages/TermsPage";
 import { DashboardLayout } from "@/components/DashboardLayout";
 
 function Router() {
@@ -19,6 +20,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/faq" component={FAQPage} />
+      <Route path="/terms" component={TermsPage} />
       
       {/* Dashboard Routes with Sidebar */}
       <Route path="/dashboard">

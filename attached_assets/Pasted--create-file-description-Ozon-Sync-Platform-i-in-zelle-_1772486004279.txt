@@ -1,0 +1,85 @@
+<create_file>
+<description>Ozon Sync Platform için özelleştirilmiş Kullanım Sözleşmesi hazırlıyorum</description>
+<path>/Users/mahmutdizci/Projects/ikea-ozon-saas/legal/kullanim-sozlesmesi.md</path>
+<file_text># YAZILIM KULLANIM SÖZLEŞMESİ
+1. UYARI
+DİKKAT! BİR SÖZLEŞMEYE TARAF OLMA YOLUNDA İLERLEMEKTESİNİZ. İŞBU METİN, TUNAHAN AYVAZ İLE TARAFINIZDA KURULMASI ÖNGÖRÜLEN SÖZLEŞMENİN İCAP(ÖNERİ) BEYANIDIR. İLERİDE SÖZLEŞMEYE DÖNÜŞECEK İŞBU İCAP METNİ VE İÇERDİĞİ İRADE BEYANI, SADECE SİZE SUNDUĞUMUZ HİZMETLERİ KULLANMA AMACIYLA KULLANICI HESABI OLUŞTURURKEN YA DA KURULUM AŞAMASINDA OKUNMAK YOLUYLA SİZ MUHATABA VARMASI ŞARTIYLA VE TARAFIMIZDAN DEĞİŞTİRİLENE YA DA TARAFINIZCA DERHAL KABUL BEYANINDA BULUNULABİLECEK SÜRE KADAR BAĞLAYICIDIR.
+YAZILIMI BİLGİSAYARINIZA İNDİRMEK, YAZILIMI KULLANMAK, BU İCAP KABUL EDİLMEDEN OLUŞMAYAN KULLANICI HESABINI İLGİLİ KUTUCUĞU TİKLEYEREK OLUŞTURMAK GİBİ ONAYLAYICI EYLEMLER KANUNEN İŞBU İCAP METNİNİN OKUNUP KABUL EDİLDİĞİ ANLAMLARINA GELECEKTİR.
+2. TANIMLAR
+2.1. "LİSANS": Tunahan Ayvaz tarafından sağlanan Ozon Sync Platform yazılımını, sadece sağlanan kullanıcı arayüzleri ile, işbu sözleşmeye uygun olarak ve özellikle 8 numaralı başlığında yazılı amaçlarla, 5 numaralı başlığında yazılı şekilde, 4 numaralı başlığında belirtilen periyodik ücret karşılığında kullanılması hakkının işbu borç ilişkisi kapsamında tanınmasıdır.
+2.2. "YÜKLENİCİ": Tunahan Ayvaz (Vergi No: 1260551851) şahıs şirketini tanımlar.
+2.3. "KULLANICI" ya da "İŞ SAHİBİ": Ozon Sync Platform yazılımını LİSANS'a uygun şekilde kullanma borcu altına giren ve bu yazılımı gelir elde etme amacıyla kullanan gerçek ya da tüzel kişilerdir.
+2.4. "YAZILIM": Sözleşme kapsamında KULLANICI'ya LİSANS'a uygun olarak kullandırılan, tüm fikri sınai ve diğer hakları YÜKLENİCİ'ye ait olan Ozon Sync Platform isimli web tabanlı yazılım platformunu tanımlar.
+2.5. "ÜÇÜNCÜ KİŞİ": Bu borç ilişkisi dışında kalan tarafları kapsamak üzere kullanılmıştır.
+2.6. "İNTERNET SİTESİ": Platform'un erişilebilir olduğu internet sitesi ve bu siteden ulaşılabilen sayfaları tanımlar.
+3. SÖZLEŞMENİN KONUSU
+Bu sözleşme ile KULLANICI, YAZILIM'ı işbu sözleşmede detaylandırılan LİSANS doğrultusunda temelli devir anlamına gelmemek şartıyla ve hiçbir şekilde münhasırlık yaratmayacak şekilde periyodik ücreti karşılığında kullanacaktır.
+4. LİSANS ÜCRETİ VE KULLANIM SÜRELERİ
+4.1. YAZILIM; İKEA ürünlerinin Ozon marketplace'ine senkronizasyonunu, fiyat güncelleme otomasyonunu, stok yönetimini ve kar marjı hesaplamalarını sağlar.
+4.1.1. KULLANICI, YAZILIM için Starter, Pro ve Enterprise isimli farklı içerikli, farklı ücretlendirmeye tabi aylık abonelik paketlerinden birini seçebilecektir:
+
+Starter Plan: $29/ay - 100 ürün, 1 kategori, günlük senkronizasyon
+Pro Plan: $79/ay - 500 ürün, 5 kategori, saatlik senkronizasyon
+Enterprise Plan: $199/ay - Sınırsız ürün, sınırsız kategori, anlık senkronizasyon
+
+Bir ay 30 güne denk gelen saat olarak hesaplanacak (30x24), bu sürenin hesaplanması sözkonusu paket karşılığı ücretin YÜKLENİCİ banka hesaplarına geçtiği andan başlatılacaktır.
+4.1.2. YÜKLENİCİ, halihazırda ücreti ödenmemiş olan periyotlara ilişkin LİSANS ücretinin değişimi için borç ilişkisinin her anında kullanabileceği yenilik doğuran bir hakka sahiptir.
+4.1.3. KULLANICI abonelik sonlandırma işlemi yapmadıkça her ay seçili paketin o ayki tutarı KULLANICI'nın sistemde kayıtlı varsayılan kartından tahsil edilecektir. Tahsil edilmiş YAZILIM abonelik ücretleri iade edilemez, başka bir KULLANICI'ya aktarılamaz.
+5. YAZILIM'IN KULLANIM ŞEKLİ
+5.1. KULLANICI, YAZILIM'ı işbu sözleşmede çizilmiş sınırlar dahilinde İNTERNET SİTESİ aracılığı ile kendi adına alacağı bir kullanıcı hesabı aracılığı ile kullanacaktır.
+5.2. KULLANICI, YAZILIM'ı hatasız çalışabileceği bir bilişim sisteminde ve gerekirse ek yazılımlar ile birlikte kullanma borcu altına girmektedir.
+5.3. YAZILIM'ın çalışmasına olanak sağlayacak olan bilişim sistemini sağlamanın ve uygun tarayıcılar aracılığı ile kullanmanın KULLANICI'nın sorumluluğunda olduğu hususunda taraflar mutabık kalmışlardır.
+5.4. YAZILIM, web tabanlı olarak sunulmakta olup KULLANICI'ya fiziki olarak teslim edilmez.
+6. YAZILIM'IN KULLANIM SINIRLARI
+6.1. YAZILIM'ın kullanılmasından, onun çalıştırılması, amaçlandığı doğrultuda işletilmesi anlaşılır.
+6.2. KULLANICI, YAZILIM'ı, işbu sözleşmeden doğan kullanım haklarını ariyet, kira gibi bedelli veya bedelsiz bir hukuki sebep ile hiçbir surette üçüncü kişilerin yararına sunamaz, kullandıramaz, satamaz.
+6.3. KULLANICI, kullanım hakkını kısmen veya tamamen ÜÇÜNCÜ KİŞİ'lere devredemez.
+6.4. KULLANICI, YAZILIM'ı hukuka uygun şekilde kullanmak zorundadır.
+7. LİSANS'IN MÜNHASIR OLMAMASI
+7.1. İşbu sözleşme ile tanınan lisans KULLANICI'ya YAZILIM ile ilişkilendirilebilecek münhasır hiçbir hak tanımamaktadır.
+7.2. YÜKLENİCİ hiçbir münhasır hak tanımayan işbu sözleşmeden bağımsız olarak, başka kullanıcılara dilediği doğrultuda hukuki ilişki kurabilir.
+8. YAZILIMIN KULLANIM AMACI
+8.1. YAZILIM, KULLANICI'nın ticari faaliyetlerinde, malların para kazanma amacı ile el değiştirilmesinde, işletmesinin var oluş amacını gerçekleştirmesini kolaylaştırıcı bir biçimde kullanılacaktır.
+8.2. YAZILIM, KULLANICI'nın ticari faaliyetlerinin yönetimini kolaylaştırıcı bir rol alır ve tüm kontrolün KULLANICI'da olduğu kabul edilmiştir.
+9. SÖZLEŞMEDE DEĞİŞİKLİK HAKKI
+9.1. YÜKLENİCİ istediği herhangi bir zaman işbu sözleşmeyi değiştirme, güncelleme, sözleşme hükümlerine ekleme yapma hakkına sahiptir.
+9.2. YÜKLENİCİ, YAZILIM'ın sonraki periyotlardaki lisans ücretlerine yansıyacak şekilde kendi belirleyeceği dönemlerde lisans ücretlerini değiştirebilir.
+10. SÖZLEŞMENİN SONLANDIRILMASINA İLİŞKİN HÜKÜMLER
+10.1. YÜKLENİCİ istediği anda hiçbir sebep göstermeden işbu sözleşmeyi fesih hakkına sahiptir.
+10.2. KULLANICI işbu sözleşmeye aykırı davranırsa, YÜKLENİCİ hali hazırda ödenmiş olan ücretleri geri ödemeden sözleşmeyi feshedebilir.
+10.3. Mücbir sebep varlığında YÜKLENİCİ'nın işbu sözleşmeyi tazminat sorumluluğu olmaksızın tek taraflı fesih hakkı vardır.
+11. SORUMSUZLUK HALLERİ
+11.1. YÜKLENİCİ, YAZILIM'ın kullanımı yüzünden doğrudan ya da dolaylı ortaya çıkan zararlarla ilgili pozitif hukukun izin verdiği en geniş anlamda sorumsuzdur. YÜKLENİCİ'nin toplam sorumluluğu, KULLANICI tarafından son 30 gün içerisinde ödenen miktarı geçemez.
+11.2. YÜKLENİCİ, mücbir sebebin varlığında oluşabilecek herhangi bir gecikme veya yükümlülüklerin ifa edilememesinden sorumlu olmayacaktır.
+11.3. YAZILIM'ın yanlış kullanılması, işletim sistemi hataları, internet bağlantı sorunları, virüs bulaşması ve benzeri çevresel faktörlerden oluşabilecek zararlar YÜKLENİCİ'ye yükletilemez.
+11.4. YÜKLENİCİ, üçüncü kişi hizmet sağlayıcılarının (Ozon, İKEA vb.) işlettiği platformlara verilen linkler ve bu platformlardaki içeriklerden sorumlu değildir.
+12. YAZILIM'IN KALİTESİ VE HİZMET SEVİYESİ
+12.1. YÜKLENİCİ, YAZILIM'ın tanımlanan işlevleri en iyi şekilde yerine getirmesi için azami özeni gösterecektir.
+12.2. YÜKLENİCİ, YAZILIM'ın kusursuz, hatasız olduğu şeklinde bir taahhütte bulunmaz. YAZILIM'ın kullanımı KULLANICI'ya o anki mevcut durumu ile sağlanacaktır.
+12.3. YAZILIM'da ortaya çıkabilecek geçici aksaklıklar, YAZILIM'ın amaçlandığı şekilde kullanımını devamlı şekilde engellemediği ölçüde, YÜKLENİCİ kullandırma borcunu yerine getirmiş sayılır.
+13. KAYNAK KODUN KORUNMASI
+KULLANICI, YAZILIM'ın kaynak koduna ulaşamaz, onu kopyalayamaz, parçalara ayıramaz, ters mühendislik yapamaz, kamuya açık hale getiremez.
+14. SÜRÜM/VERSİYON DEĞİŞİMİ
+YÜKLENİCİ önceden haber vermeksizin YAZILIM'da değişiklikler yapma, yeni versiyon ve sürümlerini çıkarma hakkına sahiptir.
+15. DESTEK HİZMETLERİ
+YAZILIM'ın amacına ulaşabilmesi için kurulum talimatları dahilinde kullanılması gereklidir. KULLANICI'nın yetkisiz kişi ve kuruluşlardan destek hizmeti alması borca aykırılık teşkil edecektir.
+16. YAZILIM GÜVENLİĞİ
+16.1. Her türlü kullanıcı adı, şifre ve benzeri verilerin güvenliğinden, saklanmasından ve üçüncü kişilerin bilgisinden uzak tutulmasından KULLANICI sorumludur.
+16.2. YÜKLENİCİ, YAZILIM'ın doğru kişiye sunulduğundan emin olmak için KULLANICI'nın iletişim bilgilerini doğrulama hakkına sahiptir.
+17. KESİN DELİL ANLAŞMASI
+Anlaşmazlık halinde, YÜKLENİCİ'nin tutmuş olduğu her türlü kayıt, rapor, belge ve bilgisayar kayıtları anlaşmazlıkların çözümünde kesin delil teşkil eder.
+18. TEBLİGAT
+İşbu sözleşme ile ilgili tüm uyarı ve bildirimler KULLANICI'nın kayıt sırasında girmiş olduğu elektronik posta adresine yapılabilir. Bu elektronik posta adresine yapılan bildirimler hukuken geçerli tebligatın sonuçlarını doğurur.
+19. YETKİ VE İLETİŞİM
+19.1. YÜKLENİCİ ve KULLANICI arasında meydana gelecek uyuşmazlıklarda Türk Hukuku uygulanacak ve T.C. Samsun Mahkemelerinin ve İcra Müdürlüklerinin yetkili olduğu kabul edilir.
+19.2. İletişim Bilgileri:
+Tunahan Ayvaz
+Vergi No: 1260551851
+Adres: YAŞARDOĞU MAH. ŞEHİT TUNCAY KARATAŞ BLV. NO: 40 İÇ KAPI NO: 1 İLKADIM/SAMSUN
+E-posta: info@domainismi.com
+Telefon: +90 (123) 456 78 99
+
+Son Güncelleme: 01 Mart 2026
+Sürüm: 1.0
+</file_text>
+</create_file>

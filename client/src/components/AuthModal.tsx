@@ -19,9 +19,11 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "wouter";
 
 const API_BASE_URL = "https://98d1-176-88-137-188.ngrok-free.app";
 
@@ -32,6 +34,7 @@ const loginSchema = z.object({
 
 const registerSchema = loginSchema.extend({
   name: z.string().min(2, "Name must be at least 2 characters"),
+  accepted_terms: z.boolean().refine(val => val === true, "Lütfen kullanım koşullarını kabul edin"),
 });
 
 type LoginValues = z.infer<typeof loginSchema>;
@@ -54,6 +57,7 @@ export function AuthModal({ isOpen, onClose, mode }: AuthModalProps) {
       email: "",
       password: "",
       name: "",
+      accepted_terms: false,
     },
   });
 
@@ -179,7 +183,34 @@ export function AuthModal({ isOpen, onClose, mode }: AuthModalProps) {
               )}
             />
 
-            <Button type="submit" className="w-full" disabled={isLoading}>
+            {mode === "register" && (
+              <FormField
+                control={form.control}
+                name="accepted_terms"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                        <Link href="/terms" className="text-blue-600 hover:underline">Kullanım Koşulları</Link>'nı okudum ve kabul ediyorum
+                      </FormLabel>
+                      <FormMessage />
+                    </div>
+                  </FormItem>
+                )}
+              />
+            )}
+
+            <Button 
+              type="submit" 
+              className="w-full" 
+              disabled={isLoading || (mode === "register" && !form.watch("accepted_terms"))}
+            >
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />

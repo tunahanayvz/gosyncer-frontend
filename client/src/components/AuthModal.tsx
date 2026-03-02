@@ -34,7 +34,7 @@ const loginSchema = z.object({
 
 const registerSchema = loginSchema.extend({
   name: z.string().min(2, "Name must be at least 2 characters"),
-  accepted_terms: z.boolean().refine(val => val === true, "Lütfen kullanım koşullarını kabul edin"),
+  accepted_terms: z.boolean().refine(val => val === true, "Lütfen kullanım koşulları ve gizlilik politikasını kabul edin"),
 });
 
 type LoginValues = z.infer<typeof loginSchema>;
@@ -197,7 +197,7 @@ export function AuthModal({ isOpen, onClose, mode }: AuthModalProps) {
                     </FormControl>
                     <div className="space-y-1 leading-none">
                       <FormLabel className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                        <Link href="/terms" className="text-blue-600 hover:underline">Kullanım Koşulları</Link>'nı okudum ve kabul ediyorum
+                        <Link href="/terms" className="text-blue-600 hover:underline">Kullanım Koşulları</Link> ve <Link href="/privacy" className="text-blue-600 hover:underline">Gizlilik Politikası</Link>'nı okudum ve kabul ediyorum
                       </FormLabel>
                       <FormMessage />
                     </div>

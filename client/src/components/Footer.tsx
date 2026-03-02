@@ -50,7 +50,7 @@ export function Footer() {
           <div>
             <h4 className="font-bold text-slate-900 mb-4">Legal</h4>
             <ul className="space-y-2 text-sm text-slate-600">
-              <li><a href="#" className="hover:text-blue-600">Privacy Policy</a></li>
+              <li><Link href="/privacy" className="hover:text-blue-600">Gizlilik Politikası</Link></li>
               <li><Link href="/terms" className="hover:text-blue-600">Kullanım Koşulları</Link></li>
               <li><a href="#" className="hover:text-blue-600">Cookie Policy</a></li>
             </ul>

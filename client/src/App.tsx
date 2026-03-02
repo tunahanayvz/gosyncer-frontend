@@ -13,6 +13,7 @@ import SettingsPage from "@/pages/SettingsPage";
 import FAQPage from "@/pages/FAQPage";
 import AdminPage from "@/pages/AdminPage";
 import TermsPage from "@/pages/TermsPage";
+import PrivacyPage from "@/pages/PrivacyPage";
 import { DashboardLayout } from "@/components/DashboardLayout";
 
 function Router() {
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/faq" component={FAQPage} />
       <Route path="/terms" component={TermsPage} />
+      <Route path="/privacy" component={PrivacyPage} />
       
       {/* Dashboard Routes with Sidebar */}
       <Route path="/dashboard">

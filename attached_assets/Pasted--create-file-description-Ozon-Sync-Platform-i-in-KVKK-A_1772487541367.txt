@@ -1,0 +1,125 @@
+<create_file>
+<description>Ozon Sync Platform için KVKK Aydınlatma Metni hazırlıyorum</description>
+<path>/Users/mahmutdizci/Projects/ikea-ozon-saas/legal/kvkk-aydinlatma-metni.md</path>
+<file_text># KİŞİSEL VERİLERİN KORUNMASI VE İŞLENMESİ HAKKINDA AYDINLATMA METNİ
+A. GENEL BİLGİ
+Bu aydınlatma metni, 6698 sayılı Kişisel Verilerin Korunması Kanununun 10. maddesi ile Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ kapsamında veri sorumlusu sıfatıyla Tunahan Ayvaz (Vergi No: 1260551851) tarafından hazırlanmıştır.
+B. VERİ SORUMLUSU
+Veri Sorumlusu: Tunahan Ayvaz
+Adres: YAŞARDOĞU MAH. ŞEHİT TUNCAY KARATAŞ BLV. NO: 40 İÇ KAPI NO: 1 İLKADIM/SAMSUN
+E-posta: info@domainismi.com
+Telefon: +90 (123) 456 78 99
+C. KİŞİSEL VERİLERİN İŞLENME AMACI
+Ozon Sync Platform'un ücreti karşılığında sunduğu hizmetlerin kullanım şartlarına uygun bir şekilde yerine getirilmesi için bazı kişisel verileriniz toplanmaktadır.
+1. Kullanıcı Hesabı Oluşturma ve Kimlik Doğrulama
+Platform hizmetlerinin kullanıcı ile ilişkilendirilmesi için aşağıdaki kişisel verileriniz toplanmakta ve işlenmektedir:
+
+Ad ve Soyad: Kullanıcı kimliğinin belirlenmesi
+E-posta Adresi: İletişim ve hesap doğrulama
+Şifre: Hesap güvenliği (şifrelenmiş şekilde saklanır)
+Telefon Numarası: İletişim ve güvenlik doğrulama
+
+Bu veri işleme, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun m.5/2-c uyarınca, sözleşmenin kurulması ve ifası için zorunlu olup, hizmetlerin doğru kişiye sunulmasını sağlamak amacıyla gerçekleşmektedir.
+2. Hizmet Kullanımı ve Teknik Veriler
+Platform'un kullanım lisansını takip etmek, güvenliği sağlamak, iyileştirmeler yapmak ve lisans doğrulaması amacıyla aşağıdaki veriler toplanabilir:
+
+IP Adresi: Güvenlik ve hizmet sunumu
+Tarayıcı Bilgisi: Uyumluluk ve performans
+Kullanım Verileri: Platform içi aktiviteler, özellik kullanımı
+Oturum Bilgileri: Giriş zamanları ve süreleri
+Cihaz Bilgileri: İşletim sistemi, ekran çözünürlüğü (anonim)
+
+Bu veriler, hizmetin kesintisiz sunumu, teknik destek sağlanması ve platform güvenliğinin sağlanması amacıyla işlenmektedir.
+3. Ödeme Bilgileri
+Abonelik ödemeleri için:
+
+Kart Bilgileri: Ödeme işlemlerinde üçüncü taraf ödeme sağlayıcıları (Stripe, iyzico vb.) kullanılmakta olup, kart bilgileri doğrudan bu sağlayıcıların güvenli sistemlerinde işlenmektedir
+Fatura Bilgileri: Vergi mevzuatı gereği saklanır
+
+D. KİŞİSEL VERİLERİN TOPLANMA YÖNTEMİ
+Kişisel verileriniz aşağıdaki yöntemlerle toplanmaktadır:
+
+Kullanıcı Kayıt Formu: Hesap oluştururken girdiğiniz bilgiler
+Platform Kullanımı: Otomatik olarak toplanan teknik veriler
+İletişim Formları: Destek talepleriniz ve geri bildirimleriniz
+Çerezler (Cookies): Platform performansı ve kullanıcı deneyimi için
+
+E. KİŞİSEL VERİLERİN AKTARILMASI
+Kişisel verileriniz aşağıdaki durumlarda üçüncü kişilerle paylaşılabilir:
+1. Hizmet Sağlayıcılar
+
+Bulut Altyapı Sağlayıcıları: Vercel, Railway, Supabase (veri barındırma)
+Ödeme Sağlayıcıları: Stripe, iyzico (ödeme işlemleri)
+E-posta Hizmet Sağlayıcıları: Bildirim ve iletişim amaçlı
+
+2. Yasal Yükümlülükler
+
+Adli Makamlar: Yasal zorunluluk halinde
+Kolluk Kuvvetleri: Resmi talep üzerine
+Vergi Dairesi: Fatura ve ödeme kayıtları
+
+3. İş Ortakları
+
+Ozon ve İKEA API'leri: Platform işlevselliği için gerekli veri aktarımı (ürün bilgileri, fiyatlar, stok durumu)
+
+Not: Kişisel verileriniz, ticari amaçlarla üçüncü kişilere satılmaz veya kiralanmaz.
+F. KİŞİSEL VERİLERİN SAKLANMA SÜRESİ
+Kişisel verileriniz, işleme amacının gerekli kıldığı süre boyunca ve yasal saklama yükümlülüklerine uygun olarak saklanır:
+
+Hesap Bilgileri: Hesap aktif olduğu sürece
+Ödeme Kayıtları: Vergi mevzuatı gereği 10 yıl
+İletişim Kayıtları: 2 yıl
+Log Kayıtları: 6 ay
+
+Hesap kapatıldığında, yasal saklama yükümlülüğü olmayan veriler 30 gün içinde silinir.
+G. KİŞİSEL VERİ SAHİBİNİN HAKLARI
+6698 sayılı Kanun'un 11. maddesi uyarınca, kişisel veri sahibi olarak aşağıdaki haklara sahipsiniz:
+a) Kişisel verilerinizin işlenip işlenmediğini öğrenme
+b) Kişisel verileriniz işlenmişse buna ilişkin bilgi talep etme
+c) Kişisel verilerin işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme
+ç) Yurt içinde veya yurt dışında kişisel verilerin aktarıldığı üçüncü kişileri bilme
+d) Kişisel verilerin eksik veya yanlış işlenmiş olması halinde bunların düzeltilmesini isteme
+e) Kişisel verilerin silinmesini veya yok edilmesini isteme
+f) Düzeltme ve silme işlemlerinin, kişisel verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme
+g) İşlenen verilerin münhasıran otomatik sistemler vasıtasıyla analiz edilmesi suretiyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme
+ğ) Kişisel verilerin kanuna aykırı olarak işlenmesi sebebiyle zarara uğraması halinde zararın giderilmesini talep etme
+H. BAŞVURU YOLLARI
+Yukarıda belirtilen haklarınızı kullanmak için aşağıdaki yollarla başvurabilirsiniz:
+1. Yazılı Başvuru
+Adres: YAŞARDOĞU MAH. ŞEHİT TUNCAY KARATAŞ BLV. NO: 40 İÇ KAPI NO: 1 İLKADIM/SAMSUN
+Konu: Kişisel Verilerin Korunması Kanunu Kapsamında Bilgi Talebi
+2. Elektronik Posta
+E-posta: info@domainismi.com
+Konu: KVKK Başvurusu
+3. Platform Üzerinden
+Hesap ayarlarınızdan "Veri Talebi" bölümünü kullanarak
+I. BAŞVURULARIN CEVAPLANDIRILMASI
+Başvurularınız, talebin niteliğine göre en geç 30 gün içinde ücretsiz olarak sonuçlandırılır. Ancak, işlemin ayrıca bir maliyeti gerektirmesi halinde, Kişisel Verileri Koruma Kurulu tarafından belirlenen tarifedeki ücret alınabilir.
+J. ÇEREZ POLİTİKASI
+Platform'umuz, kullanıcı deneyimini geliştirmek ve hizmet kalitesini artırmak amacıyla çerezler kullanmaktadır:
+Kullanılan Çerez Türleri:
+1. Zorunlu Çerezler: Platform'un çalışması için gerekli (oturum yönetimi, güvenlik)
+2. Performans Çerezleri: Platform performansını ölçmek için (anonim)
+3. Fonksiyonel Çerezler: Tercihlerinizi hatırlamak için (dil, tema)
+Tarayıcı ayarlarınızdan çerezleri yönetebilir veya silebilirsiniz. Ancak, zorunlu çerezlerin devre dışı bırakılması platform işlevselliğini etkileyebilir.
+K. GÜVENLİK ÖNLEMLERİ
+Kişisel verilerinizin güvenliği için aşağıdaki önlemler alınmaktadır:
+
+SSL/TLS Şifreleme: Tüm veri aktarımları şifrelenir
+Şifre Koruması: Şifreler bcrypt ile hash'lenerek saklanır
+Erişim Kontrolü: Yetkisiz erişime karşı çok katmanlı güvenlik
+Düzenli Yedekleme: Veri kaybına karşı otomatik yedekleme
+Güvenlik Testleri: Düzenli güvenlik denetimleri
+
+L. DEĞİŞİKLİKLER
+Bu aydınlatma metni, yasal düzenlemelere ve hizmet geliştirmelerine bağlı olarak güncellenebilir. Önemli değişiklikler e-posta yoluyla bildirilir.
+
+Son Güncelleme: 01 Mart 2026
+Sürüm: 1.0
+M. İLETİŞİM
+KVKK ile ilgili sorularınız için:
+E-posta: info@domainismi.com
+Telefon: +90 (123) 456 78 99
+Adres: YAŞARDOĞU MAH. ŞEHİT TUNCAY KARATAŞ BLV. NO: 40 İÇ KAPI NO: 1 İLKADIM/SAMSUN
+</file_text>
+</create_file>

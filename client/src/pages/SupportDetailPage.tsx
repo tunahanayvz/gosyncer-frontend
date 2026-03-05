@@ -75,7 +75,7 @@ export default function SupportDetailPage({ ticketId, isAdmin = false }: Support
     try {
       const token = localStorage.getItem("token");
       const res = await fetch(`${API_BASE_URL}/api/tickets/${ticketId}`, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}`, "ngrok-skip-browser-warning": "true" },
       });
       if (!res.ok) throw new Error("Failed to fetch ticket");
       const data = await res.json();
@@ -108,12 +108,13 @@ export default function SupportDetailPage({ ticketId, isAdmin = false }: Support
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
+          "ngrok-skip-browser-warning": "true",
         },
         body: JSON.stringify({ content: newMessage }),
       });
       if (!res.ok) throw new Error("Failed to send message");
       setNewMessage("");
-      fetchTicket();
+      await fetchTicket();
     } catch (error) {
       toast({ title: "Error", description: "Failed to send message.", variant: "destructive" });
     } finally {
@@ -129,6 +130,7 @@ export default function SupportDetailPage({ ticketId, isAdmin = false }: Support
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
+          "ngrok-skip-browser-warning": "true",
         },
         body: JSON.stringify({ status: newStatus }),
       });

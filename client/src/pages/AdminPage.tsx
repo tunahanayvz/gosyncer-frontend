@@ -90,7 +90,7 @@ export default function AdminPage() {
           fetch(`${API_BASE_URL}/admin/stats`),
           fetch(`${API_BASE_URL}/admin/users`),
           fetch(`${API_BASE_URL}/api/tickets`, {
-            headers: { Authorization: `Bearer ${token}` },
+            headers: { Authorization: `Bearer ${token}`, "ngrok-skip-browser-warning": "true" },
           }),
         ]);
 

@@ -69,7 +69,7 @@ export default function SupportPage() {
     try {
       const token = localStorage.getItem("token");
       const res = await fetch(`${API_BASE_URL}/api/tickets`, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}`, "ngrok-skip-browser-warning": "true" },
       });
       const data = await res.json();
       setTickets(data.tickets || []);
@@ -97,6 +97,7 @@ export default function SupportPage() {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
+          "ngrok-skip-browser-warning": "true",
         },
         body: JSON.stringify({ subject, priority, description }),
       });

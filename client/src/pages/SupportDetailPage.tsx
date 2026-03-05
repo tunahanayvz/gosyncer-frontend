@@ -110,7 +110,7 @@ export default function SupportDetailPage({ ticketId, isAdmin = false }: Support
           Authorization: `Bearer ${token}`,
           "ngrok-skip-browser-warning": "true",
         },
-        body: JSON.stringify({ content: newMessage }),
+        body: JSON.stringify({ content: newMessage, sender_type: localStorage.getItem("userRole") === "admin" ? "admin" : "user" }),
       });
       if (!res.ok) throw new Error("Failed to send message");
       setNewMessage("");

@@ -12,6 +12,8 @@ import ApiSettingsPage from "@/pages/ApiSettingsPage";
 import SettingsPage from "@/pages/SettingsPage";
 import FAQPage from "@/pages/FAQPage";
 import AdminPage from "@/pages/AdminPage";
+import SupportPage from "@/pages/SupportPage";
+import SupportDetailPage from "@/pages/SupportDetailPage";
 import TermsPage from "@/pages/TermsPage";
 import PrivacyPage from "@/pages/PrivacyPage";
 import { DashboardLayout } from "@/components/DashboardLayout";
@@ -54,6 +56,25 @@ function Router() {
         <DashboardLayout>
           <AdminPage />
         </DashboardLayout>
+      </Route>
+      <Route path="/admin/tickets/:id">
+        {(params) => (
+          <DashboardLayout>
+            <SupportDetailPage ticketId={params.id} isAdmin={true} />
+          </DashboardLayout>
+        )}
+      </Route>
+      <Route path="/support">
+        <DashboardLayout>
+          <SupportPage />
+        </DashboardLayout>
+      </Route>
+      <Route path="/support/:id">
+        {(params) => (
+          <DashboardLayout>
+            <SupportDetailPage ticketId={params.id} />
+          </DashboardLayout>
+        )}
       </Route>
       
       <Route component={NotFound} />

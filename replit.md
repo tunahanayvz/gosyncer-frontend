@@ -45,6 +45,20 @@ Preferred communication style: Simple, everyday language.
 ### API Structure
 - `POST /api/inquiries` — Creates a new inquiry (email + optional message). Input validated with Zod schema. Returns 201 with the created inquiry or 400 for validation errors.
 
+### Support Ticket System (External API)
+All support ticket endpoints go to the external backend (`https://98d1-176-88-137-188.ngrok-free.app`):
+- `POST /api/tickets` — Create a new support ticket (subject, priority, description)
+- `GET /api/tickets` — List tickets (user sees own, admin sees all)
+- `GET /api/tickets/:id` — Get ticket details with messages
+- `POST /api/tickets/:id/messages` — Send a text message on a ticket
+- `PUT /api/tickets/:id/status` — Update ticket status (admin)
+
+**Pages:**
+- `/support` — User ticket list with create modal (`SupportPage.tsx`)
+- `/support/:id` — User ticket detail with chat interface (`SupportDetailPage.tsx`)
+- `/admin/tickets/:id` — Admin ticket detail with status controls (`SupportDetailPage.tsx` with `isAdmin=true`)
+- Admin Panel (`/admin`) — Tickets tab with filter tabs (All/Open/In Progress/Resolved/Closed)
+
 ### Storage Layer
 - `server/storage.ts` defines an `IStorage` interface and `DatabaseStorage` implementation
 - The storage pattern abstracts database operations behind an interface, making it swappable

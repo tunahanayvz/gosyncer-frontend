@@ -16,7 +16,8 @@ import {
   ShoppingBag,
   User as UserIcon,
   Key,
-  ShieldAlert
+  ShieldAlert,
+  LifeBuoy
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
@@ -32,6 +33,7 @@ const MENU_ITEMS = [
   { id: "products", label: "Products", icon: Package, path: "/products" },
   { id: "api-settings", label: "API Connection", icon: Key, path: "/api-settings" },
   { id: "subscription", label: "Subscription", icon: CreditCard, path: "/subscription" },
+  { id: "support", label: "Support", icon: LifeBuoy, path: "/support" },
   { id: "settings", label: "Settings", icon: Settings2, path: "/settings" },
   { id: "faq", label: "FAQ", icon: HelpCircle, path: "/faq" },
 ];

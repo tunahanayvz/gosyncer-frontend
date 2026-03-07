@@ -24,6 +24,7 @@ const API_BASE_URL = "https://98d1-176-88-137-188.ngrok-free.app";
 
 interface RawMessage {
   id: string;
+  sender_id?: number;
   sender?: "user" | "admin";
   sender_type?: "user" | "admin";
   senderName?: string;
@@ -36,7 +37,8 @@ interface RawMessage {
 
 interface Message {
   id: string;
-  sender: "user" | "admin";
+  senderId: number | null;
+  senderType: "user" | "admin";
   senderName: string;
   content: string;
   createdAt: string;
@@ -45,11 +47,26 @@ interface Message {
 function normalizeMessage(raw: RawMessage): Message {
   return {
     id: raw.id,
-    sender: raw.sender_type || raw.sender || "user",
+    senderId: raw.sender_id ?? null,
+    senderType: raw.sender_type || raw.sender || "user",
     senderName: raw.sender_name || raw.senderName || "",
     content: raw.content || raw.message || "",
     createdAt: raw.created_at || raw.createdAt || "",
   };
+}
+
+function isOwnMessage(msg: Message): boolean {
+  const currentUserId = localStorage.getItem("userId");
+  const currentRole = localStorage.getItem("userRole");
+
+  if (msg.senderId != null && currentUserId) {
+    return msg.senderId === Number(currentUserId);
+  }
+
+  if (currentRole === "admin") {
+    return msg.senderType === "admin";
+  }
+  return msg.senderType === "user";
 }
 
 interface Ticket {
@@ -258,28 +275,31 @@ export default function SupportDetailPage({ ticketId, isAdmin = false }: Support
             </div>
           </div>
 
-          {(ticket.messages || []).map((msg) => (
+          {(ticket.messages || []).map((msg) => {
+            const own = isOwnMessage(msg);
+            return (
             <div
               key={msg.id}
-              className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
+              className={`flex ${own ? "justify-end" : "justify-start"}`}
             >
               <div
                 className={`max-w-[80%] rounded-2xl px-4 py-3 ${
-                  msg.sender === "user"
+                  own
                     ? "bg-blue-600 text-white rounded-tr-sm"
                     : "bg-slate-100 text-slate-800 rounded-tl-sm"
                 }`}
               >
-                <p className={`text-[10px] font-bold mb-1 ${msg.sender === "user" ? "text-blue-200" : "text-slate-500"}`}>
-                  {msg.senderName || (msg.sender === "admin" ? "Support Team" : "You")}
+                <p className={`text-[10px] font-bold mb-1 ${own ? "text-blue-200" : "text-slate-500"}`}>
+                  {own ? "You" : (msg.senderName || (msg.senderType === "admin" ? "Admin" : "User"))}
                 </p>
                 <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
-                <p className={`text-[10px] mt-1 ${msg.sender === "user" ? "text-blue-200" : "text-slate-400"}`}>
+                <p className={`text-[10px] mt-1 ${own ? "text-blue-200" : "text-slate-400"}`}>
                   {new Date(msg.createdAt).toLocaleString()}
                 </p>
               </div>
             </div>
-          ))}
+            );
+          })}
           <div ref={messagesEndRef} />
         </div>
 

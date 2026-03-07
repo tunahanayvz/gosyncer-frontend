@@ -84,6 +84,9 @@ export function AuthModal({ isOpen, onClose, mode }: AuthModalProps) {
 
       if (mode === "login") {
         localStorage.setItem("token", data.token);
+        if (data.user && data.user.id) {
+          localStorage.setItem("userId", String(data.user.id));
+        }
         if (data.user && data.user.role) {
           console.log("Setting userRole to:", data.user.role);
           localStorage.setItem("userRole", data.user.role);
@@ -99,6 +102,9 @@ export function AuthModal({ isOpen, onClose, mode }: AuthModalProps) {
         });
       } else {
         localStorage.setItem("token", data.token);
+        if (data.user && data.user.id) {
+          localStorage.setItem("userId", String(data.user.id));
+        }
         if (data.user && data.user.role) {
           localStorage.setItem("userRole", data.user.role);
         }

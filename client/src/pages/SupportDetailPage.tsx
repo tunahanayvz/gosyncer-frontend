@@ -22,12 +22,34 @@ import { useToast } from "@/hooks/use-toast";
 
 const API_BASE_URL = "https://98d1-176-88-137-188.ngrok-free.app";
 
+interface RawMessage {
+  id: string;
+  sender?: "user" | "admin";
+  sender_type?: "user" | "admin";
+  senderName?: string;
+  sender_name?: string;
+  content?: string;
+  message?: string;
+  createdAt?: string;
+  created_at?: string;
+}
+
 interface Message {
   id: string;
   sender: "user" | "admin";
   senderName: string;
   content: string;
   createdAt: string;
+}
+
+function normalizeMessage(raw: RawMessage): Message {
+  return {
+    id: raw.id,
+    sender: raw.sender_type || raw.sender || "user",
+    senderName: raw.sender_name || raw.senderName || "",
+    content: raw.content || raw.message || "",
+    createdAt: raw.created_at || raw.createdAt || "",
+  };
 }
 
 interface Ticket {
@@ -79,8 +101,12 @@ export default function SupportDetailPage({ ticketId, isAdmin = false }: Support
       });
       if (!res.ok) throw new Error("Failed to fetch ticket");
       const data = await res.json();
+      console.log("Raw ticket API response:", JSON.stringify(data, null, 2));
       const ticketData = data.ticket || data;
-      setTicket(ticketData);
+      const rawMessages: RawMessage[] = ticketData.messages || data.messages || [];
+      const normalizedMessages = rawMessages.map(normalizeMessage);
+      console.log("Normalized messages:", normalizedMessages);
+      setTicket({ ...ticketData, messages: normalizedMessages });
       setStatusUpdate(ticketData.status);
     } catch (error) {
       console.error("Failed to fetch ticket", error);

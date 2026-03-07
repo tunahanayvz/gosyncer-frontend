@@ -268,13 +268,6 @@ export default function SupportDetailPage({ ticketId, isAdmin = false }: Support
         </div>
 
         <div className="p-6 space-y-4 min-h-[300px] max-h-[500px] overflow-y-auto bg-white">
-          <div className="flex justify-start">
-            <div className="max-w-[80%] bg-slate-100 rounded-2xl rounded-tl-sm px-4 py-3">
-              <p className="text-sm text-slate-800">{ticket.description}</p>
-              <p className="text-[10px] text-slate-400 mt-1">{new Date(ticket.createdAt).toLocaleString()}</p>
-            </div>
-          </div>
-
           {(ticket.messages || []).map((msg) => {
             const own = isOwnMessage(msg);
             return (

@@ -65,7 +65,9 @@ export default function ProductsPage() {
       const counts: Record<string, number> = {};
       for (const cat of CATEGORIES) {
         try {
-          const res = await fetch(`https://98d1-176-88-137-188.ngrok-free.app/products?category=${cat.id}`);
+          const res = await fetch(`https://98d1-176-88-137-188.ngrok-free.app/products?category=${cat.id}`, {
+            headers: { "Authorization": `Bearer ${localStorage.getItem("token")}`, "ngrok-skip-browser-warning": "true" },
+          });
           const data = await res.json();
           counts[cat.id] = data.total || 0;
         } catch (e) {
@@ -82,7 +84,9 @@ export default function ProductsPage() {
     if (!selectedCategory) return;
     setIsLoading(true);
     try {
-      const response = await fetch(`https://98d1-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}&profit_margin=${profitMargin}`);
+      const response = await fetch(`https://98d1-176-88-137-188.ngrok-free.app/products?category=${selectedCategory}&profit_margin=${profitMargin}`, {
+        headers: { "Authorization": `Bearer ${localStorage.getItem("token")}`, "ngrok-skip-browser-warning": "true" },
+      });
       const data = await response.json();
       
       const total = data.total || 0;

@@ -87,8 +87,12 @@ export default function AdminPage() {
       try {
         const token = localStorage.getItem("token");
         const [statsRes, usersRes, ticketsRes] = await Promise.all([
-          fetch(`${API_BASE_URL}/admin/stats`),
-          fetch(`${API_BASE_URL}/admin/users`),
+          fetch(`${API_BASE_URL}/admin/stats`, {
+            headers: { Authorization: `Bearer ${token}`, "ngrok-skip-browser-warning": "true" },
+          }),
+          fetch(`${API_BASE_URL}/admin/users`, {
+            headers: { Authorization: `Bearer ${token}`, "ngrok-skip-browser-warning": "true" },
+          }),
           fetch(`${API_BASE_URL}/api/tickets`, {
             headers: { Authorization: `Bearer ${token}`, "ngrok-skip-browser-warning": "true" },
           }),

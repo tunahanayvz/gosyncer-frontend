@@ -65,6 +65,20 @@ export default function SupportPage() {
   const [priority, setPriority] = useState("Medium");
   const [description, setDescription] = useState("");
 
+  const DAILY_LIMIT = 5;
+
+  const todayTicketCount = tickets.filter((t) => {
+    const created = new Date(t.createdAt);
+    const now = new Date();
+    return (
+      created.getFullYear() === now.getFullYear() &&
+      created.getMonth() === now.getMonth() &&
+      created.getDate() === now.getDate()
+    );
+  }).length;
+
+  const isLimitReached = todayTicketCount >= DAILY_LIMIT;
+
   const fetchTickets = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -101,6 +115,10 @@ export default function SupportPage() {
         },
         body: JSON.stringify({ subject, priority, description }),
       });
+      if (res.status === 429) {
+        toast({ title: "Limit", description: "Günlük ticket limitine ulaştınız", variant: "destructive" });
+        return;
+      }
       if (!res.ok) throw new Error("Failed to create ticket");
       toast({ title: "Ticket Created", description: "Your support ticket has been submitted." });
       setSubject("");
@@ -116,7 +134,7 @@ export default function SupportPage() {
   };
 
   return (
-    <div className="p-8 space-y-8">
+    <div className="p-8 space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <LifeBuoy className="w-8 h-8 text-blue-600" />
@@ -124,13 +142,28 @@ export default function SupportPage() {
         </div>
         <Button
           onClick={() => setIsModalOpen(true)}
-          className="bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-600/20"
+          disabled={isLimitReached}
+          className="bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-600/20 disabled:opacity-50 disabled:cursor-not-allowed"
           data-testid="button-create-ticket"
         >
           <Plus className="w-4 h-4 mr-2" />
           Create New Ticket
         </Button>
       </div>
+
+      {!isLoading && (
+        <div className={`flex items-center gap-3 px-4 py-3 rounded-xl border-2 ${isLimitReached ? "bg-red-50 border-red-200" : "bg-green-50 border-green-200"}`} data-testid="text-ticket-counter">
+          <span className="text-base">📊</span>
+          <div className="flex-1">
+            <p className={`text-sm font-bold ${isLimitReached ? "text-red-700" : "text-green-700"}`}>
+              Bugün oluşturulan ticket: {todayTicketCount}/{DAILY_LIMIT}
+            </p>
+            {isLimitReached && (
+              <p className="text-xs text-red-500 mt-0.5">Günlük ticket limitine ulaştınız. Yarın yeni ticket oluşturabilirsiniz.</p>
+            )}
+          </div>
+        </div>
+      )}
 
       {isLoading ? (
         <div className="flex items-center justify-center min-h-[40vh]">

@@ -224,49 +224,45 @@ export default function SupportDetailPage({ ticketId, isAdmin: isAdminProp = fal
       </Button>
 
       <Card className="border-2 border-slate-100 rounded-2xl overflow-hidden">
-        <div className="bg-slate-50 border-b border-slate-100 p-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 mb-2 flex-wrap">
-                <span className="text-sm font-bold text-blue-600" data-testid="text-detail-ticket-number">{ticket.ticketNumber}</span>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${priorityColors[ticket.priority]}`}>{ticket.priority}</span>
-                {isAdmin ? (
-                  <Select value={statusUpdate} onValueChange={handleStatusChange}>
-                    <SelectTrigger className="h-7 w-[140px] border-2 rounded-lg text-[10px] font-bold px-2" data-testid="select-status">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Open">Open</SelectItem>
-                      <SelectItem value="In Progress">In Progress</SelectItem>
-                      <SelectItem value="Resolved">Resolved</SelectItem>
-                      <SelectItem value="Closed">Closed</SelectItem>
-                    </SelectContent>
-                  </Select>
-                ) : (
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${statusColors[ticket.status]}`}>{ticket.status}</span>
-                )}
-                {isAdmin && (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() => handleStatusChange("Resolved")}
-                    className="h-7 text-[10px] font-bold rounded-lg border-green-200 text-green-700 hover:bg-green-50 px-2"
-                    data-testid="button-resolve"
-                  >
-                    <CheckCircle2 className="w-3 h-3 mr-1" />
-                    Resolve
-                  </Button>
-                )}
-              </div>
-              <h2 className="text-xl font-bold text-slate-900">{ticket.subject}</h2>
-              {isAdmin && ticket.userEmail && (
-                <p className="text-xs text-slate-500 mt-1">From: {ticket.userEmail}</p>
-              )}
-              <div className="flex items-center gap-1 mt-2 text-xs text-slate-400">
-                <Clock className="w-3 h-3" />
-                Created: {new Date(ticket.createdAt).toLocaleString()}
-              </div>
-            </div>
+        <div className="bg-slate-50 border-b border-slate-100 p-5">
+          <div className="flex items-center gap-3 flex-wrap mb-3">
+            <span className="text-sm font-bold text-blue-600" data-testid="text-detail-ticket-number">{ticket.ticketNumber}</span>
+            <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${priorityColors[ticket.priority]}`}>{ticket.priority}</span>
+            {isAdmin ? (
+              <Select value={statusUpdate} onValueChange={handleStatusChange}>
+                <SelectTrigger className="h-8 w-[150px] border-2 rounded-lg text-xs font-bold" data-testid="select-status">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Open">Open</SelectItem>
+                  <SelectItem value="In Progress">In Progress</SelectItem>
+                  <SelectItem value="Resolved">Resolved</SelectItem>
+                  <SelectItem value="Closed">Closed</SelectItem>
+                </SelectContent>
+              </Select>
+            ) : (
+              <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${statusColors[ticket.status]}`}>{ticket.status}</span>
+            )}
+            {isAdmin && (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => handleStatusChange("Resolved")}
+                className="h-8 text-xs font-bold rounded-lg border-green-200 text-green-700 hover:bg-green-50"
+                data-testid="button-resolve"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5 mr-1" />
+                Resolve
+              </Button>
+            )}
+          </div>
+          <h2 className="text-xl font-bold text-slate-900">{ticket.subject}</h2>
+          {isAdmin && ticket.userEmail && (
+            <p className="text-xs text-slate-500 mt-1">From: {ticket.userEmail}</p>
+          )}
+          <div className="flex items-center gap-1 mt-2 text-xs text-slate-400">
+            <Clock className="w-3 h-3" />
+            Created: {new Date(ticket.createdAt).toLocaleString()}
           </div>
         </div>
 

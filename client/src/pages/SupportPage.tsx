@@ -172,7 +172,7 @@ export default function SupportPage() {
         </Button>
       </div>
 
-      {!isLoading && (
+      {!isLoading && localStorage.getItem("userRole") !== "admin" && (
         <div className={`flex items-center gap-3 px-4 py-3 rounded-xl border-2 ${isLimitReached ? "bg-red-50 border-red-200" : "bg-green-50 border-green-200"}`} data-testid="text-ticket-counter">
           <span className="text-base">📊</span>
           <div className="flex-1">

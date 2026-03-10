@@ -233,7 +233,7 @@ export default function SupportDetailPage({ ticketId, isAdmin: isAdminProp = fal
                 <SelectTrigger className="h-8 w-[150px] border-2 rounded-lg text-xs font-bold" data-testid="select-status">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent position="popper" sideOffset={4} className="z-[200] bg-white shadow-lg border rounded-lg">
                   <SelectItem value="Open">Open</SelectItem>
                   <SelectItem value="In Progress">In Progress</SelectItem>
                   <SelectItem value="Resolved">Resolved</SelectItem>

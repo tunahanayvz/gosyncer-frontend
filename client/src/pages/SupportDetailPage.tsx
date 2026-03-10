@@ -175,7 +175,7 @@ export default function SupportDetailPage({ ticketId, isAdmin = false }: Support
           Authorization: `Bearer ${token}`,
           "ngrok-skip-browser-warning": "true",
         },
-        body: JSON.stringify({ status: newStatus }),
+        body: JSON.stringify({ status: newStatus.toLowerCase() }),
       });
       setStatusUpdate(newStatus);
       fetchTicket();

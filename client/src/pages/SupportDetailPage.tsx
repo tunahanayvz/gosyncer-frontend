@@ -17,6 +17,7 @@ import {
   Clock,
   MessageSquare,
   CheckCircle2,
+  StickyNote,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -110,6 +111,10 @@ export default function SupportDetailPage({ ticketId, isAdmin: isAdminProp = fal
   const [isSending, setIsSending] = useState(false);
   const [statusUpdate, setStatusUpdate] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [activeDetailTab, setActiveDetailTab] = useState<"chat" | "notes">("chat");
+  const [internalNotes, setInternalNotes] = useState<{ id: string; admin_name?: string; note: string; created_at?: string; createdAt?: string }[]>([]);
+  const [newNote, setNewNote] = useState("");
+  const [isSendingNote, setIsSendingNote] = useState(false);
 
   const fetchTicket = async () => {
     try {
@@ -134,8 +139,50 @@ export default function SupportDetailPage({ ticketId, isAdmin: isAdminProp = fal
     }
   };
 
+  const fetchInternalNotes = async () => {
+    if (!isAdmin) return;
+    try {
+      const token = localStorage.getItem("token");
+      const res = await fetch(`${API_BASE_URL}/api/tickets/${ticketId}/internal-notes`, {
+        headers: { Authorization: `Bearer ${token}`, "ngrok-skip-browser-warning": "true" },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setInternalNotes(data.notes || data || []);
+      }
+    } catch (error) {
+      console.error("Failed to fetch internal notes", error);
+    }
+  };
+
+  const handleAddNote = async () => {
+    if (!newNote.trim()) return;
+    setIsSendingNote(true);
+    try {
+      const token = localStorage.getItem("token");
+      const res = await fetch(`${API_BASE_URL}/api/tickets/${ticketId}/internal-notes`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+          "ngrok-skip-browser-warning": "true",
+        },
+        body: JSON.stringify({ note: newNote }),
+      });
+      if (!res.ok) throw new Error("Failed to add note");
+      setNewNote("");
+      await fetchInternalNotes();
+      toast({ title: "Note Added", description: "Internal note has been saved." });
+    } catch (error) {
+      toast({ title: "Error", description: "Failed to add internal note.", variant: "destructive" });
+    } finally {
+      setIsSendingNote(false);
+    }
+  };
+
   useEffect(() => {
     fetchTicket();
+    fetchInternalNotes();
   }, [ticketId]);
 
   useEffect(() => {
@@ -266,57 +313,135 @@ export default function SupportDetailPage({ ticketId, isAdmin: isAdminProp = fal
           </div>
         </div>
 
-        <div className="p-6 space-y-4 min-h-[300px] max-h-[500px] overflow-y-auto bg-white">
-          {(ticket.messages || []).map((msg) => {
-            const own = isOwnMessage(msg);
-            return (
-            <div
-              key={msg.id}
-              className={`flex ${own ? "justify-end" : "justify-start"}`}
+        {isAdmin && (
+          <div className="flex border-b border-slate-100">
+            <button
+              onClick={() => setActiveDetailTab("chat")}
+              className={`flex-1 px-4 py-3 text-sm font-bold flex items-center justify-center gap-2 border-b-2 transition-colors ${
+                activeDetailTab === "chat" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-500 hover:text-slate-700"
+              }`}
+              data-testid="tab-chat"
             >
-              <div
-                className={`max-w-[80%] rounded-2xl px-4 py-3 ${
-                  own
-                    ? "bg-blue-600 text-white rounded-tr-sm"
-                    : "bg-slate-100 text-slate-800 rounded-tl-sm"
-                }`}
-              >
-                <p className={`text-[10px] font-bold mb-1 ${own ? "text-blue-200" : "text-slate-500"}`}>
-                  {own ? "You" : (msg.senderName || (msg.senderType === "admin" ? "Admin" : "User"))}
-                </p>
-                <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
-                <p className={`text-[10px] mt-1 ${own ? "text-blue-200" : "text-slate-400"}`}>
-                  {new Date(msg.createdAt).toLocaleString()}
-                </p>
+              <MessageSquare className="w-4 h-4" />
+              Chat
+            </button>
+            <button
+              onClick={() => setActiveDetailTab("notes")}
+              className={`flex-1 px-4 py-3 text-sm font-bold flex items-center justify-center gap-2 border-b-2 transition-colors ${
+                activeDetailTab === "notes" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-500 hover:text-slate-700"
+              }`}
+              data-testid="tab-notes"
+            >
+              <StickyNote className="w-4 h-4" />
+              Internal Notes
+              {internalNotes.length > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700">
+                  {internalNotes.length}
+                </span>
+              )}
+            </button>
+          </div>
+        )}
+
+        {activeDetailTab === "chat" && (
+          <>
+            <div className="p-6 space-y-4 min-h-[300px] max-h-[500px] overflow-y-auto bg-white">
+              {(ticket.messages || []).map((msg) => {
+                const own = isOwnMessage(msg);
+                return (
+                <div
+                  key={msg.id}
+                  className={`flex ${own ? "justify-end" : "justify-start"}`}
+                >
+                  <div
+                    className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+                      own
+                        ? "bg-blue-600 text-white rounded-tr-sm"
+                        : "bg-slate-100 text-slate-800 rounded-tl-sm"
+                    }`}
+                  >
+                    <p className={`text-[10px] font-bold mb-1 ${own ? "text-blue-200" : "text-slate-500"}`}>
+                      {own ? "You" : (msg.senderName || (msg.senderType === "admin" ? "Admin" : "User"))}
+                    </p>
+                    <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                    <p className={`text-[10px] mt-1 ${own ? "text-blue-200" : "text-slate-400"}`}>
+                      {new Date(msg.createdAt).toLocaleString()}
+                    </p>
+                  </div>
+                </div>
+                );
+              })}
+              <div ref={messagesEndRef} />
+            </div>
+
+            {ticket.status !== "Closed" && (
+              <div className="border-t border-slate-100 p-4 bg-slate-50/50">
+                <div className="flex gap-3">
+                  <Textarea
+                    value={newMessage}
+                    onChange={(e) => setNewMessage(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    placeholder="Type your message..."
+                    rows={2}
+                    className="flex-1 border-2 rounded-xl resize-none text-sm"
+                    data-testid="input-message"
+                  />
+                  <Button
+                    onClick={handleSendMessage}
+                    disabled={isSending || !newMessage.trim()}
+                    className="h-auto bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-4"
+                    data-testid="button-send-message"
+                  >
+                    {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                  </Button>
+                </div>
+              </div>
+            )}
+          </>
+        )}
+
+        {activeDetailTab === "notes" && isAdmin && (
+          <>
+            <div className="p-6 space-y-4 min-h-[300px] max-h-[500px] overflow-y-auto bg-white">
+              {internalNotes.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-12 text-center">
+                  <StickyNote className="w-10 h-10 text-slate-300 mb-3" />
+                  <p className="text-sm text-slate-400">No internal notes yet.</p>
+                </div>
+              ) : (
+                internalNotes.map((note) => (
+                  <div key={note.id} className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-bold text-amber-800">{note.admin_name || "Admin"}</span>
+                      <span className="text-[10px] text-amber-600">{new Date(note.created_at || note.createdAt || "").toLocaleString()}</span>
+                    </div>
+                    <p className="text-sm text-slate-800 whitespace-pre-wrap">{note.note}</p>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="border-t border-slate-100 p-4 bg-slate-50/50">
+              <div className="flex gap-3">
+                <Textarea
+                  value={newNote}
+                  onChange={(e) => setNewNote(e.target.value)}
+                  placeholder="Add an internal note..."
+                  rows={2}
+                  className="flex-1 border-2 rounded-xl resize-none text-sm"
+                  data-testid="input-internal-note"
+                />
+                <Button
+                  onClick={handleAddNote}
+                  disabled={isSendingNote || !newNote.trim()}
+                  className="h-auto bg-amber-600 hover:bg-amber-700 text-white rounded-xl px-4"
+                  data-testid="button-add-note"
+                >
+                  {isSendingNote ? <Loader2 className="w-4 h-4 animate-spin" /> : <StickyNote className="w-4 h-4" />}
+                </Button>
               </div>
             </div>
-            );
-          })}
-          <div ref={messagesEndRef} />
-        </div>
-
-        {ticket.status !== "Closed" && (
-          <div className="border-t border-slate-100 p-4 bg-slate-50/50">
-            <div className="flex gap-3">
-              <Textarea
-                value={newMessage}
-                onChange={(e) => setNewMessage(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Type your message..."
-                rows={2}
-                className="flex-1 border-2 rounded-xl resize-none text-sm"
-                data-testid="input-message"
-              />
-              <Button
-                onClick={handleSendMessage}
-                disabled={isSending || !newMessage.trim()}
-                className="h-auto bg-blue-600 hover:bg-blue-700 text-white rounded-xl px-4"
-                data-testid="button-send-message"
-              >
-                {isSending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-              </Button>
-            </div>
-          </div>
+          </>
         )}
       </Card>
     </div>

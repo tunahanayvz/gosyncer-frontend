@@ -100,11 +100,12 @@ interface SupportDetailPageProps {
   isAdmin?: boolean;
 }
 
-export default function SupportDetailPage({ ticketId, isAdmin = false }: SupportDetailPageProps) {
+export default function SupportDetailPage({ ticketId, isAdmin: isAdminProp = false }: SupportDetailPageProps) {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [ticket, setTicket] = useState<Ticket | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const isAdmin = isAdminProp || localStorage.getItem("userRole") === "admin";
   const [newMessage, setNewMessage] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [statusUpdate, setStatusUpdate] = useState("");
@@ -229,7 +230,33 @@ export default function SupportDetailPage({ ticketId, isAdmin = false }: Support
               <div className="flex items-center gap-2 mb-2 flex-wrap">
                 <span className="text-sm font-bold text-blue-600" data-testid="text-detail-ticket-number">{ticket.ticketNumber}</span>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${priorityColors[ticket.priority]}`}>{ticket.priority}</span>
-                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${statusColors[ticket.status]}`}>{ticket.status}</span>
+                {isAdmin ? (
+                  <Select value={statusUpdate} onValueChange={handleStatusChange}>
+                    <SelectTrigger className="h-7 w-[140px] border-2 rounded-lg text-[10px] font-bold px-2" data-testid="select-status">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Open">Open</SelectItem>
+                      <SelectItem value="In Progress">In Progress</SelectItem>
+                      <SelectItem value="Resolved">Resolved</SelectItem>
+                      <SelectItem value="Closed">Closed</SelectItem>
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${statusColors[ticket.status]}`}>{ticket.status}</span>
+                )}
+                {isAdmin && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => handleStatusChange("Resolved")}
+                    className="h-7 text-[10px] font-bold rounded-lg border-green-200 text-green-700 hover:bg-green-50 px-2"
+                    data-testid="button-resolve"
+                  >
+                    <CheckCircle2 className="w-3 h-3 mr-1" />
+                    Resolve
+                  </Button>
+                )}
               </div>
               <h2 className="text-xl font-bold text-slate-900">{ticket.subject}</h2>
               {isAdmin && ticket.userEmail && (
@@ -240,30 +267,6 @@ export default function SupportDetailPage({ ticketId, isAdmin = false }: Support
                 Created: {new Date(ticket.createdAt).toLocaleString()}
               </div>
             </div>
-            {isAdmin && (
-              <div className="flex items-center gap-2">
-                <Select value={statusUpdate} onValueChange={handleStatusChange}>
-                  <SelectTrigger className="h-9 w-[160px] border-2 rounded-lg text-xs font-bold" data-testid="select-status">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Open">Open</SelectItem>
-                    <SelectItem value="In Progress">In Progress</SelectItem>
-                    <SelectItem value="Resolved">Resolved</SelectItem>
-                    <SelectItem value="Closed">Closed</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Button
-                  size="sm"
-                  onClick={() => handleStatusChange("Resolved")}
-                  className="bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-lg h-9"
-                  data-testid="button-resolve"
-                >
-                  <CheckCircle2 className="w-3 h-3 mr-1" />
-                  Resolve
-                </Button>
-              </div>
-            )}
           </div>
         </div>
 

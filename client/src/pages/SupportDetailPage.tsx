@@ -347,27 +347,36 @@ export default function SupportDetailPage({ ticketId, isAdmin: isAdminProp = fal
           <>
             <div className="p-6 space-y-4 min-h-[300px] max-h-[500px] overflow-y-auto bg-white">
               {(ticket.messages || []).map((msg) => {
-                const own = isOwnMessage(msg);
+                const isSystem = msg.senderType === "system";
+                const own = !isSystem && isOwnMessage(msg);
                 return (
                 <div
                   key={msg.id}
-                  className={`flex ${own ? "justify-end" : "justify-start"}`}
+                  className={`flex ${isSystem ? "justify-center" : own ? "justify-end" : "justify-start"}`}
                 >
-                  <div
-                    className={`max-w-[80%] rounded-2xl px-4 py-3 ${
-                      own
-                        ? "bg-blue-600 text-white rounded-tr-sm"
-                        : "bg-slate-100 text-slate-800 rounded-tl-sm"
-                    }`}
-                  >
-                    <p className={`text-[10px] font-bold mb-1 ${own ? "text-blue-200" : "text-slate-500"}`}>
-                      {own ? "You" : (msg.senderName || (msg.senderType === "admin" ? "Admin" : "User"))}
-                    </p>
-                    <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
-                    <p className={`text-[10px] mt-1 ${own ? "text-blue-200" : "text-slate-400"}`}>
-                      {new Date(msg.createdAt).toLocaleString()}
-                    </p>
-                  </div>
+                  {isSystem ? (
+                    <div className="max-w-[85%] bg-gray-100 rounded-xl px-4 py-3 text-center border border-gray-200">
+                      <p className="text-[10px] font-bold text-gray-400 mb-1">ℹ️ System</p>
+                      <p className="text-xs text-gray-500 whitespace-pre-wrap">{msg.content}</p>
+                      <p className="text-[10px] text-gray-400 mt-1">{new Date(msg.createdAt).toLocaleString()}</p>
+                    </div>
+                  ) : (
+                    <div
+                      className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+                        own
+                          ? "bg-blue-600 text-white rounded-tr-sm"
+                          : "bg-slate-100 text-slate-800 rounded-tl-sm"
+                      }`}
+                    >
+                      <p className={`text-[10px] font-bold mb-1 ${own ? "text-blue-200" : "text-slate-500"}`}>
+                        {own ? "You" : (msg.senderName || (msg.senderType === "admin" ? "Admin" : "User"))}
+                      </p>
+                      <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                      <p className={`text-[10px] mt-1 ${own ? "text-blue-200" : "text-slate-400"}`}>
+                        {new Date(msg.createdAt).toLocaleString()}
+                      </p>
+                    </div>
+                  )}
                 </div>
                 );
               })}

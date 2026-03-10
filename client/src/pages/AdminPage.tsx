@@ -40,26 +40,45 @@ interface Ticket {
   ticketNumber: string;
   userEmail: string;
   subject: string;
-  priority: "Low" | "Medium" | "High";
-  status: "Open" | "In Progress" | "Resolved" | "Closed";
+  priority: string;
+  status: string;
   createdAt: string;
   updatedAt: string;
 }
 
+function normalizeAdminTicket(raw: any): Ticket {
+  return {
+    id: raw.id,
+    ticketNumber: raw.ticket_number || raw.ticketNumber || "",
+    userEmail: raw.users?.email || raw.userEmail || "",
+    subject: raw.subject || "",
+    priority: raw.priority || "medium",
+    status: raw.status || "open",
+    createdAt: raw.created_at || raw.createdAt || "",
+    updatedAt: raw.updated_at || raw.updatedAt || "",
+  };
+}
+
 const priorityColors: Record<string, string> = {
-  Low: "bg-green-100 text-green-700",
-  Medium: "bg-yellow-100 text-yellow-700",
-  High: "bg-red-100 text-red-700",
+  low: "bg-green-100 text-green-700",
+  medium: "bg-yellow-100 text-yellow-700",
+  high: "bg-red-100 text-red-700",
 };
 
 const statusColors: Record<string, string> = {
-  Open: "bg-blue-100 text-blue-700",
-  "In Progress": "bg-orange-100 text-orange-700",
-  Resolved: "bg-green-100 text-green-700",
-  Closed: "bg-slate-100 text-slate-500",
+  open: "bg-blue-100 text-blue-700",
+  in_progress: "bg-orange-100 text-orange-700",
+  "in progress": "bg-orange-100 text-orange-700",
+  resolved: "bg-green-100 text-green-700",
+  closed: "bg-slate-100 text-slate-500",
 };
 
-type TabFilter = "All" | "Open" | "In Progress" | "Resolved" | "Closed";
+function capitalize(s: string): string {
+  if (!s) return s;
+  return s.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+type TabFilter = "All" | "open" | "in_progress" | "resolved" | "closed";
 
 export default function AdminPage() {
   const [, setLocation] = useLocation();
@@ -108,7 +127,7 @@ export default function AdminPage() {
         }
         if (ticketsRes.ok) {
           const ticketsData = await ticketsRes.json();
-          setTickets(ticketsData.tickets || []);
+          setTickets((ticketsData.tickets || []).map(normalizeAdminTicket));
         }
       } catch (error) {
         console.error("Admin data fetch error:", error);
@@ -127,7 +146,7 @@ export default function AdminPage() {
 
   const filteredTickets = ticketFilter === "All"
     ? tickets
-    : tickets.filter((t) => t.status === ticketFilter);
+    : tickets.filter((t) => t.status.toLowerCase() === ticketFilter.toLowerCase());
 
   if (isLoading) {
     return (
@@ -197,9 +216,9 @@ export default function AdminPage() {
         >
           <MessageSquare className="w-4 h-4 inline-block mr-2" />
           Support Tickets
-          {tickets.filter((t) => t.status === "Open").length > 0 && (
+          {tickets.filter((t) => t.status.toLowerCase() === "open").length > 0 && (
             <span className="ml-2 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700">
-              {tickets.filter((t) => t.status === "Open").length}
+              {tickets.filter((t) => t.status.toLowerCase() === "open").length}
             </span>
           )}
         </button>
@@ -315,21 +334,27 @@ export default function AdminPage() {
       {activeTab === "tickets" && (
         <div className="space-y-4">
           <div className="flex gap-2 flex-wrap">
-            {(["All", "Open", "In Progress", "Resolved", "Closed"] as TabFilter[]).map((filter) => (
+            {([
+              { label: "All", value: "All" },
+              { label: "Open", value: "open" },
+              { label: "In Progress", value: "in_progress" },
+              { label: "Resolved", value: "resolved" },
+              { label: "Closed", value: "closed" },
+            ] as { label: string; value: TabFilter }[]).map((filter) => (
               <Button
-                key={filter}
-                variant={ticketFilter === filter ? "default" : "outline"}
+                key={filter.value}
+                variant={ticketFilter === filter.value ? "default" : "outline"}
                 size="sm"
-                onClick={() => setTicketFilter(filter)}
+                onClick={() => setTicketFilter(filter.value)}
                 className={`rounded-lg text-xs font-bold ${
-                  ticketFilter === filter ? "bg-blue-600 text-white" : "border-2"
+                  ticketFilter === filter.value ? "bg-blue-600 text-white" : "border-2"
                 }`}
-                data-testid={`filter-${filter.toLowerCase().replace(" ", "-")}`}
+                data-testid={`filter-${filter.value.toLowerCase().replace("_", "-")}`}
               >
-                {filter}
-                {filter !== "All" && (
+                {filter.label}
+                {filter.value !== "All" && (
                   <span className="ml-1.5 opacity-70">
-                    ({tickets.filter((t) => t.status === filter).length})
+                    ({tickets.filter((t) => t.status.toLowerCase() === filter.value.toLowerCase()).length})
                   </span>
                 )}
               </Button>
@@ -374,13 +399,13 @@ export default function AdminPage() {
                           </td>
                           <td className="px-6 py-4 text-sm text-slate-600">{ticket.userEmail}</td>
                           <td className="px-6 py-4">
-                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${priorityColors[ticket.priority]}`}>
-                              {ticket.priority}
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${priorityColors[ticket.priority.toLowerCase()] || "bg-slate-100 text-slate-600"}`}>
+                              {capitalize(ticket.priority)}
                             </span>
                           </td>
                           <td className="px-6 py-4">
-                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${statusColors[ticket.status]}`}>
-                              {ticket.status}
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${statusColors[ticket.status.toLowerCase()] || "bg-slate-100 text-slate-600"}`}>
+                              {capitalize(ticket.status)}
                             </span>
                           </td>
                           <td className="px-6 py-4 text-xs text-slate-500">

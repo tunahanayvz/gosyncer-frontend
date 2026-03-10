@@ -34,25 +34,44 @@ interface Ticket {
   id: string;
   ticketNumber: string;
   subject: string;
-  priority: "Low" | "Medium" | "High";
-  status: "Open" | "In Progress" | "Resolved" | "Closed";
+  priority: string;
+  status: string;
   description: string;
   createdAt: string;
   updatedAt: string;
 }
 
+function normalizeTicket(raw: any): Ticket {
+  return {
+    id: raw.id,
+    ticketNumber: raw.ticket_number || raw.ticketNumber || "",
+    subject: raw.subject || "",
+    priority: raw.priority || "Medium",
+    status: raw.status || "Open",
+    description: raw.description || "",
+    createdAt: raw.created_at || raw.createdAt || "",
+    updatedAt: raw.updated_at || raw.updatedAt || "",
+  };
+}
+
 const priorityColors: Record<string, string> = {
-  Low: "bg-green-100 text-green-700",
-  Medium: "bg-yellow-100 text-yellow-700",
-  High: "bg-red-100 text-red-700",
+  low: "bg-green-100 text-green-700",
+  medium: "bg-yellow-100 text-yellow-700",
+  high: "bg-red-100 text-red-700",
 };
 
 const statusColors: Record<string, string> = {
-  Open: "bg-blue-100 text-blue-700",
-  "In Progress": "bg-orange-100 text-orange-700",
-  Resolved: "bg-green-100 text-green-700",
-  Closed: "bg-slate-100 text-slate-500",
+  open: "bg-blue-100 text-blue-700",
+  in_progress: "bg-orange-100 text-orange-700",
+  "in progress": "bg-orange-100 text-orange-700",
+  resolved: "bg-green-100 text-green-700",
+  closed: "bg-slate-100 text-slate-500",
 };
+
+function capitalize(s: string): string {
+  if (!s) return s;
+  return s.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
 
 export default function SupportPage() {
   const [, setLocation] = useLocation();
@@ -86,7 +105,9 @@ export default function SupportPage() {
         headers: { Authorization: `Bearer ${token}`, "ngrok-skip-browser-warning": "true" },
       });
       const data = await res.json();
-      setTickets(data.tickets || []);
+      console.log("Tickets API response:", data);
+      const rawTickets = data.tickets || [];
+      setTickets(rawTickets.map(normalizeTicket));
     } catch (error) {
       console.error("Failed to fetch tickets", error);
     } finally {
@@ -125,7 +146,7 @@ export default function SupportPage() {
       setPriority("Medium");
       setDescription("");
       setIsModalOpen(false);
-      fetchTickets();
+      await fetchTickets();
     } catch (error) {
       toast({ title: "Error", description: "Failed to create ticket.", variant: "destructive" });
     } finally {
@@ -194,8 +215,8 @@ export default function SupportPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">
                       <span className="text-xs font-bold text-blue-600" data-testid={`text-ticket-number-${ticket.id}`}>{ticket.ticketNumber}</span>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${priorityColors[ticket.priority]}`}>{ticket.priority}</span>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${statusColors[ticket.status]}`}>{ticket.status}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${priorityColors[ticket.priority.toLowerCase()] || "bg-slate-100 text-slate-600"}`}>{capitalize(ticket.priority)}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${statusColors[ticket.status.toLowerCase()] || "bg-slate-100 text-slate-600"}`}>{capitalize(ticket.status)}</span>
                     </div>
                     <p className="font-bold text-slate-900 truncate text-sm">{ticket.subject}</p>
                     <div className="flex items-center gap-1 mt-1 text-xs text-slate-400">

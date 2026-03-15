@@ -62,7 +62,7 @@ export default function ApiSettingsPage() {
     const values = form.getValues();
     setIsTesting(true);
     try {
-      const response = await fetch("https://98d1-176-88-137-188.ngrok-free.app/api/ozon-credentials", {
+      const response = await fetch("https://8768-176-233-26-3.ngrok-free.app/api/ozon-credentials", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem("token")}`, "ngrok-skip-browser-warning": "true" },
         body: JSON.stringify({ client_id: values.clientId, api_key: values.apiKey, test_only: true })
@@ -92,7 +92,7 @@ export default function ApiSettingsPage() {
   const onSave = async (values: ApiSettingsValues) => {
     setIsSaving(true);
     try {
-      const response = await fetch("https://98d1-176-88-137-188.ngrok-free.app/api/ozon-credentials", {
+      const response = await fetch("https://8768-176-233-26-3.ngrok-free.app/api/ozon-credentials", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem("token")}`, "ngrok-skip-browser-warning": "true" },
         body: JSON.stringify({ client_id: values.clientId, api_key: values.apiKey })
@@ -127,7 +127,7 @@ export default function ApiSettingsPage() {
         profit_margin: margin
       }));
 
-      const response = await fetch("https://98d1-176-88-137-188.ngrok-free.app/api/profit-margins", {
+      const response = await fetch("https://8768-176-233-26-3.ngrok-free.app/api/profit-margins", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${localStorage.getItem("token")}`, "ngrok-skip-browser-warning": "true" },
         body: JSON.stringify(body)

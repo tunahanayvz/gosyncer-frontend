@@ -46,7 +46,7 @@ Preferred communication style: Simple, everyday language.
 - `POST /api/inquiries` — Creates a new inquiry (email + optional message). Input validated with Zod schema. Returns 201 with the created inquiry or 400 for validation errors.
 
 ### Support Ticket System (External API)
-All support ticket endpoints go to the external backend (`https://98d1-176-88-137-188.ngrok-free.app`):
+All support ticket endpoints go to the external backend (`https://8768-176-233-26-3.ngrok-free.app`):
 - `POST /api/tickets` — Create a new support ticket (subject, priority, description)
 - `GET /api/tickets` — List tickets (user sees own, admin sees all)
 - `GET /api/tickets/:id` — Get ticket details with messages

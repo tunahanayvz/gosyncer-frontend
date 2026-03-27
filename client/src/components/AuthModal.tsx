@@ -25,7 +25,7 @@ import { Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 
-const API_BASE_URL = "https://8768-176-233-26-3.ngrok-free.app";
+const API_BASE_URL = "https://gosyncer.com";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),

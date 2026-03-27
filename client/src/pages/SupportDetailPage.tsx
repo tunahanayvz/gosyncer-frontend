@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
-const API_BASE_URL = "https://8768-176-233-26-3.ngrok-free.app";
+const API_BASE_URL = "https://gosyncer.com";
 
 interface RawMessage {
   id: string;
